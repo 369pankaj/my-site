@@ -20,14 +20,14 @@ describe('WebGLManager singleton context lifecycle', () => {
     expect(disposeHero).not.toHaveBeenCalled();
 
     // Acquiring a different context disposes hero-three
-    webglManager.acquire({ id: '3dmol-urea', pauseOrDispose: disposeViewer });
+    webglManager.acquire({ id: 'secondary-ctx', pauseOrDispose: disposeViewer });
     expect(disposeHero).toHaveBeenCalledTimes(1);
-    expect(webglManager.getActiveId()).toBe('3dmol-urea');
+    expect(webglManager.getActiveId()).toBe('secondary-ctx');
 
     // Release clears active context only for matching id
     webglManager.release('hero-three');
-    expect(webglManager.getActiveId()).toBe('3dmol-urea');
-    webglManager.release('3dmol-urea');
+    expect(webglManager.getActiveId()).toBe('secondary-ctx');
+    webglManager.release('secondary-ctx');
     expect(webglManager.getActiveId()).toBeNull();
   });
 

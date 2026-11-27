@@ -3,18 +3,35 @@ import { defineCollection, z } from 'astro:content';
 const research = defineCollection({
   type: 'content',
   schema: z.object({
-    systemId: z.enum(['urea', 'tmao', 'dmso', 'proteins']),
+    systemId: z.enum(['urea', 'tmao', 'dmso', 'proteins', 'nanoconfinement', 'rotaxane']),
     locale: z.enum(['en', 'bn', 'hi']).default('en'),
     title: z.string().min(1),
     subtitle: z.string().min(1),
-    status: z.enum(['published', 'objective-only']),
+    status: z.enum(['published', 'preprint', 'objective-only']),
     reviewStatus: z.enum(['verified', 'draft-translation', 'objective-only']),
     methods: z.array(z.string()).min(1),
     relatedDois: z.array(z.string()).default([]),
     softwareIds: z.array(z.string()).default([]),
-    moleculeFile: z.string().min(1),
-    moleculeLabel: z.string().min(1),
-    moleculeProvenance: z.string().min(1),
+    tocImages: z
+      .array(
+        z.object({
+          src: z.string().min(1),
+          alt: z.string().min(1),
+          caption: z.string().min(1),
+          provenance: z.string().min(1),
+        })
+      )
+      .min(1),
+    preprintRef: z
+      .object({
+        title: z.string().min(1),
+        authors: z.string().min(1),
+        venue: z.string().min(1),
+        year: z.number().int(),
+        doi: z.string().min(1),
+        url: z.string().url(),
+      })
+      .optional(),
     order: z.number().int().min(1).max(10),
   }),
 });

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="rotaxane-toc-title rotaxane-toc-desc">
+  <title id="rotaxane-toc-title">Viologen-Terminated Redox-Active [2]Rotaxane Stabilised by Electrostatic Gating</title>
+  <desc id="rotaxane-toc-desc">Schematic of a CBPQT4+ macrocycle threaded onto an axle capped by electrostatic viologen stoppers, alongside a metadynamics free-energy profile showing electrostatic confinement barriers.</desc>
+  <rect width="800" height="450" fill="#FFFDF9"/>
+  <rect x="14" y="14" width="772" height="422" rx="10" fill="none" stroke="#D9D1C0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#14263D">
+    Redox-Active [2]Rotaxane: Electrostatic Gating vs. Steric Bulk
+  </text>
+  <text x="36" y="70" font-family="ui-monospace, monospace" font-size="12" fill="#515C6A">
+    ChemRxiv Preprint · DOI: 10.26434/chemrxiv.15002265/v1 · AMBER MD &amp; Metadynamics
+  </text>
+
+  <!-- Left panel: Mechanically Interlocked Architecture -->
+  <rect x="34" y="90" width="440" height="324" rx="8" fill="#F8F5EE" stroke="#E2DAC8" stroke-width="1.2"/>
+  <text x="52" y="116" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#14263D">
+    1. Terminal-Free Electrostatic Architecture
+  </text>
+
+  <!-- Axle -->
+  <line x1="86" y1="212" x2="424" y2="212" stroke="#14263D" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Central recognition site highlight -->
+  <rect x="218" y="202" width="74" height="20" rx="5" fill="#B39A63" opacity="0.35" stroke="#745D28" stroke-width="1.5"/>
+  <text x="255" y="274" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#745D28">Recognition Site</text>
+
+  <!-- CBPQT4+ macrocycle -->
+  <ellipse cx="255" cy="212" rx="34" ry="68" fill="none" stroke="#14263D" stroke-width="8" opacity="0.22"/>
+  <path d="M 255 144 A 34 68 0 0 1 255 280" fill="none" stroke="#2C5282" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 255 144 A 34 68 0 0 0 255 280" fill="none" stroke="#14263D" stroke-width="7" stroke-dasharray="10 6" stroke-linecap="round"/>
+  <rect x="206" y="118" width="98" height="22" rx="11" fill="#14263D"/>
+  <text x="255" y="133" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#F8F5EE">CBPQT⁴⁺</text>
+
+  <!-- Left Viologen Stopper -->
+  <rect x="50" y="189" width="68" height="46" rx="8" fill="#9E3B33"/>
+  <text x="84" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#FFFDF9">Viologen</text>
+  <text x="84" y="226" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#FDE8E6">V²⁺ / V•⁺</text>
+
+  <!-- Right Viologen Stopper -->
+  <rect x="390" y="189" width="68" height="46" rx="8" fill="#9E3B33"/>
+  <text x="424" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#FFFDF9">Viologen</text>
+  <text x="424" y="226" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#FDE8E6">V²⁺ / V•⁺</text>
+
+  <!-- Repulsion Arrows -->
+  <line x1="140" y1="191" x2="188" y2="191" stroke="#9E3B33" stroke-width="2.5"/>
+  <polygon points="134,191 143,186 143,196" fill="#9E3B33"/>
+  <polygon points="194,191 185,186 185,196" fill="#9E3B33"/>
+  <text x="164" y="179" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#9E3B33">Coulombic Barrier</text>
+
+  <polygon points="316,191 325,186 325,196" fill="#9E3B33"/>
+  <polygon points="374,191 365,186 365,196" fill="#9E3B33"/>
+  <line x1="322" y1="191" x2="368" y2="191" stroke="#9E3B33" stroke-width="2.5"/>
+  <text x="345" y="179" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#9E3B33">Coulombic Barrier</text>
+
+  <!-- Redox switching state summary -->
+  <rect x="48" y="300" width="198" height="96" rx="6" fill="#FFFDF9" stroke="#D9D1C0"/>
+  <text x="58" y="321" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#9E3B33">Oxidised State (Full Charge)</text>
+  <text x="58" y="340" font-family="system-ui, sans-serif" font-size="10.2" fill="#334155">Electrostatic repulsion of</text>
+  <text x="58" y="356" font-family="system-ui, sans-serif" font-size="10.2" fill="#334155">CBPQT⁴⁺ &amp; viologen termini</text>
+  <text x="58" y="372" font-family="system-ui, sans-serif" font-size="10.2" fill="#334155">blocks mechanical dethreading.</text>
+
+  <rect x="256" y="300" width="204" height="96" rx="6" fill="#FFFDF9" stroke="#D9D1C0"/>
+  <text x="266" y="321" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#2C5282">Reduced State (Thermal Stability)</text>
+  <text x="266" y="340" font-family="system-ui, sans-serif" font-size="10.2" fill="#334155">Complementary radical-ion</text>
+  <text x="266" y="356" font-family="system-ui, sans-serif" font-size="10.2" fill="#334155">pairing preserves mechanical</text>
+  <text x="266" y="372" font-family="system-ui, sans-serif" font-size="10.2" fill="#334155">integrity under thermal stimuli.</text>
+
+  <!-- Right panel: Free Energy Profile -->
+  <rect x="492" y="90" width="274" height="324" rx="8" fill="#F8F5EE" stroke="#E2DAC8" stroke-width="1.2"/>
+  <text x="510" y="116" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#14263D">
+    2. Metadynamics Free Energy
+  </text>
+
+  <!-- Axes -->
+  <line x1="532" y1="334" x2="746" y2="334" stroke="#14263D" stroke-width="1.8"/>
+  <line x1="532" y1="150" x2="532" y2="334" stroke="#14263D" stroke-width="1.8"/>
+  <text x="639" y="355" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#14263D">Threading Coordinate (ξ)</text>
+  <text x="517" y="242" text-anchor="middle" transform="rotate(-90 517 242)" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#14263D">Free Energy F(ξ)</text>
+
+  <!-- Free energy curve: deep central minimum, high barriers on left and right viologens -->
+  <path d="M 542 252 C 556 244, 570 176, 586 176 C 602 176, 614 314, 639 314 C 664 314, 676 176, 692 176 C 708 176, 722 244, 738 252"
+        fill="none" stroke="#9E3B33" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Annotations -->
+  <circle cx="639" cy="314" r="5" fill="#14263D"/>
+  <text x="639" y="256" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#14263D">Deep Bound</text>
+  <text x="639" y="270" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#14263D">Minimum</text>
+  <line x1="639" y1="276" x2="639" y2="306" stroke="#14263D" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+  <text x="586" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#9E3B33">Gating Barrier</text>
+  <text x="692" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#9E3B33">Gating Barrier</text>
+
+  <rect x="512" y="370" width="234" height="28" rx="5" fill="#FFFDF9" stroke="#D9D1C0"/>
+  <text x="629" y="388" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.2" fill="#515C6A">
+    Tools: RESP · AMBER tleap · PLUMED
+  </text>
+</svg>

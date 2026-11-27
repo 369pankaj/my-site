@@ -14,32 +14,48 @@ const systems = (await getCollection('research')).sort((a, b) => a.data.order - 
     <p class="eyebrow">{t(locale, 'section.researchEyebrow')}</p>
     <h1 class="font-display text-4xl font-bold mt-2 mb-3">{t(locale, 'section.researchTitle')}</h1>
     <p class="text-ink-muted max-w-measure mb-8">
-      Organized by molecular system across aqueous osmolytes and biomolecular interfaces. Published findings are separated strictly from broad ongoing public objectives.
+      Organized across aqueous osmolytes, water and ion permeation in nanoconfinements (CNT and NPG), redox-active [2]rotaxanes, and biomolecular interfaces. Published and preprint scopes are separated clearly from ongoing research objectives, each illustrated with a Table of Contents (TOC) graphic.
     </p>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {systems.map((sys) => (
-        <article class="editorial-card p-6 flex flex-col justify-between gap-4">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class={`tag-chip ${sys.data.status === 'published' ? 'badge-verified' : 'badge-pending'}`}>
-                {sys.data.status === 'published' ? 'Peer-Reviewed Findings' : 'Objective Summary Only'}
-              </span>
-              <span class="font-mono text-xs text-ink-muted">{sys.data.moleculeProvenance}</span>
+      {systems.map((sys) => {
+        const primaryToc = sys.data.tocImages[0];
+        const statusBadge =
+          sys.data.status === 'published'
+            ? { label: 'Peer-Reviewed Findings', cls: 'badge-verified' }
+            : sys.data.status === 'preprint'
+              ? { label: 'Preprint (ChemRxiv)', cls: 'badge-verified' }
+              : { label: 'Objective Summary Only', cls: 'badge-pending' };
+        return (
+          <article class="editorial-card p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class={`tag-chip ${statusBadge.cls}`}>{statusBadge.label}</span>
+                <span class="font-mono text-xs text-ink-muted">{primaryToc.provenance}</span>
+              </div>
+              <a href={`${base}/research/${sys.data.systemId}/`} class="block rounded border border-border-soft bg-white p-2 aspect-[16/10] overflow-hidden mb-3">
+                <img
+                  src={primaryToc.src}
+                  alt={primaryToc.alt}
+                  class="w-full h-full object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <h2 class="font-display text-2xl font-bold m-0 mb-2">{sys.data.title}</h2>
+              <p class="text-sm text-ink-muted m-0">{sys.data.subtitle}</p>
             </div>
-            <h2 class="font-display text-2xl font-bold m-0 mb-2">{sys.data.title}</h2>
-            <p class="text-sm text-ink-muted m-0">{sys.data.subtitle}</p>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border-soft">
-            <div class="flex flex-wrap gap-1.5">
-              {sys.data.methods.map((m) => <span class="tag-chip">{m}</span>)}
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border-soft">
+              <div class="flex flex-wrap gap-1.5">
+                {sys.data.methods.map((m) => <span class="tag-chip">{m}</span>)}
+              </div>
+              <a href={`${base}/research/${sys.data.systemId}/`} class="text-sm font-semibold text-gold-text no-underline hover:underline">
+                Open Topic &amp; TOC →
+              </a>
             </div>
-            <a href={`${base}/research/${sys.data.systemId}/`} class="text-sm font-semibold text-gold-text no-underline hover:underline">
-              Open System →
-            </a>
-          </div>
-        </article>
-      ))}
+          </article>
+        );
+      })}
     </div>
   </section>
 </BaseLayout>

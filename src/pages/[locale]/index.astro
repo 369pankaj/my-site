@@ -60,7 +60,7 @@ const blogEntries = await getCollection('blog');
     </div>
   </section>
 
-  <!-- 2. Four Research System Cards -->
+  <!-- 2. Research Theme Cards with TOC Previews -->
   <section class="border-b border-border-soft py-12">
     <div class="shell-container">
       <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
@@ -71,26 +71,42 @@ const blogEntries = await getCollection('blog');
         <a href={`${base}/research/`} class="text-sm font-semibold text-gold-text no-underline hover:underline">{t(locale, 'section.viewAllResearch')} →</a>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {researchEntries.map((entry) => (
-          <article class="editorial-card p-5 flex flex-col justify-between gap-3">
-            <div>
-              <span class={`tag-chip mb-2 ${entry.data.status === 'published' ? 'badge-verified' : 'badge-pending'}`}>
-                {entry.data.status === 'published' ? 'Published Findings' : 'Objective Summary'}
-              </span>
-              <h3 class="font-display text-xl font-bold text-ink m-0 mb-2">{entry.data.title}</h3>
-              <p class="text-sm text-ink-muted m-0">{entry.data.subtitle}</p>
-            </div>
-            <div class="flex flex-col gap-2">
-              <div class="flex flex-wrap gap-1.5">
-                {entry.data.methods.slice(0, 3).map((m) => <span class="tag-chip">{m}</span>)}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {researchEntries.map((entry) => {
+          const primaryToc = entry.data.tocImages[0];
+          const badge =
+            entry.data.status === 'published'
+              ? { label: 'Published Findings', cls: 'badge-verified' }
+              : entry.data.status === 'preprint'
+                ? { label: 'Preprint · ChemRxiv', cls: 'badge-verified' }
+                : { label: 'Objective Summary', cls: 'badge-pending' };
+          return (
+            <article class="editorial-card p-5 flex flex-col justify-between gap-3">
+              <div>
+                <a href={`${base}/research/${entry.data.systemId}/`} class="block rounded border border-border-soft bg-white p-1.5 aspect-[16/10] overflow-hidden mb-3">
+                  <img
+                    src={primaryToc.src}
+                    alt={primaryToc.alt}
+                    class="w-full h-full object-contain"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <span class={`tag-chip mb-2 ${badge.cls}`}>{badge.label}</span>
+                <h3 class="font-display text-xl font-bold text-ink m-0 mb-2">{entry.data.title}</h3>
+                <p class="text-sm text-ink-muted m-0">{entry.data.subtitle}</p>
               </div>
-              <a href={`${base}/research/${entry.data.systemId}/`} class="text-sm font-semibold text-gold-text no-underline hover:underline">
-                Explore system →
-              </a>
-            </div>
-          </article>
-        ))}
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                  {entry.data.methods.slice(0, 3).map((m) => <span class="tag-chip">{m}</span>)}
+                </div>
+                <a href={`${base}/research/${entry.data.systemId}/`} class="text-sm font-semibold text-gold-text no-underline hover:underline">
+                  Explore topic &amp; TOC →
+                </a>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>
@@ -200,7 +216,7 @@ const blogEntries = await getCollection('blog');
     </div>
   </section>
 
-  <!-- 6. Minimal Editorial Gallery Preview -->
+  <!-- 6. Slideshow Gallery Preview -->
   <section class="py-12">
     <div class="shell-container">
       <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
@@ -208,19 +224,22 @@ const blogEntries = await getCollection('blog');
           <p class="eyebrow mb-1">{t(locale, 'section.galleryEyebrow')}</p>
           <h2 class="font-display text-3xl font-bold text-ink m-0">{t(locale, 'section.galleryTitle')}</h2>
         </div>
-        <a href={`${base}/gallery/`} class="text-sm font-semibold text-gold-text no-underline hover:underline">Open Gallery →</a>
+        <a href={`${base}/gallery/`} class="text-sm font-semibold text-gold-text no-underline hover:underline">
+          Open Gallery Slideshows ({PROFILE_DATA.galleryEvents.reduce((acc, ev) => acc + ev.photos.length, 0)} Photos) →
+        </a>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {PROFILE_DATA.galleryItems.filter((item) => item.featured).map((item) => (
+        {PROFILE_DATA.galleryEvents.filter((ev) => ev.featured).map((ev) => (
           <figure class="editorial-card p-4 m-0">
-            <div class="aspect-[16/10] rounded border border-border-soft bg-subtle overflow-hidden mb-3">
-              <img src={item.image} alt={item.alt} class="w-full h-full object-cover" loading="lazy" decoding="async" />
+            <a href={`${base}/gallery/`} class="block aspect-[16/10] rounded border border-border-soft bg-subtle overflow-hidden mb-3">
+              <img src={ev.photos[0].src} alt={ev.photos[0].alt} class="w-full h-full object-cover" loading="lazy" decoding="async" />
+            </a>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <strong class="font-display text-lg text-ink leading-snug">{ev.title}</strong>
+              <span class="tag-chip shrink-0">{ev.photos.length} {ev.photos.length === 1 ? 'photo' : 'photos'}</span>
             </div>
-            <figcaption class="text-xs text-ink-muted">
-              <strong class="block text-ink mb-0.5">{item.title}</strong>
-              {item.caption}
-            </figcaption>
+            <figcaption class="text-xs text-ink-muted">{ev.caption}</figcaption>
           </figure>
         ))}
       </div>

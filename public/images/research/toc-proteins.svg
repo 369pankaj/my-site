@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="proteins-toc-title proteins-toc-desc">
+  <title id="proteins-toc-title">Protein–Osmolyte Preferential Interactions &amp; MLIPs Schematic</title>
+  <desc id="proteins-toc-desc">Schematic contrasting folded polypeptide stabilization vs urea-driven preferential solvation alongside machine-learned interatomic potential training.</desc>
+  <rect width="800" height="450" fill="#FFFDF9"/>
+  <rect x="14" y="14" width="772" height="422" rx="10" fill="none" stroke="#D9D1C0" stroke-width="1.5"/>
+
+  <text x="36" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#14263D">
+    Protein–Osmolyte Interfaces &amp; Machine-Learned Potentials
+  </text>
+  <text x="36" y="70" font-family="ui-monospace, monospace" font-size="12" fill="#515C6A">
+    Preferential Binding · Ambient &amp; Extreme Thermodynamics · Enhanced Sampling &amp; MLIPs
+  </text>
+
+  <!-- Left panel: Cosolvent balance -->
+  <rect x="34" y="92" width="440" height="316" rx="8" fill="#F8F5EE" stroke="#E2DAC8" stroke-width="1.2"/>
+  <text x="52" y="118" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#14263D">
+    1. Osmolyte-Driven Folding Equilibrium (N ⇌ U)
+  </text>
+
+  <!-- Compact Folded Backbone -->
+  <rect x="52" y="140" width="175" height="190" rx="6" fill="#FFFDF9" stroke="#D9D1C0"/>
+  <text x="139" y="162" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2C5282">Protected State (N)</text>
+  <path d="M 96 225 C 105 182, 145 182, 138 225 C 132 268, 175 268, 178 220 C 180 192, 152 188, 145 212"
+        fill="none" stroke="#14263D" stroke-width="6.5" stroke-linecap="round"/>
+  <circle cx="88" cy="276" r="8" fill="#B39A63"/>
+  <circle cx="190" cy="274" r="8" fill="#B39A63"/>
+  <text x="139" y="314" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#4A5568">Osmolyte excluded from backbone</text>
+
+  <!-- Equilibrium Arrows -->
+  <text x="254" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#745D28">⇌</text>
+
+  <!-- Unfolded / Preferential Solvation -->
+  <rect x="280" y="140" width="176" height="190" rx="6" fill="#FFFDF9" stroke="#D9D1C0"/>
+  <text x="368" y="162" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#9E3B33">Denatured State (U)</text>
+  <path d="M 304 240 Q 332 195 362 242 T 432 222" fill="none" stroke="#9E3B33" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="328" cy="204" r="6" fill="#2C5282"/>
+  <circle cx="366" cy="256" r="6" fill="#2C5282"/>
+  <circle cx="404" cy="208" r="6" fill="#2C5282"/>
+  <text x="368" y="314" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#4A5568">Preferential urea–peptide contacts</text>
+
+  <text x="254" y="376" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#14263D">
+    Quantifying ΔG_transfer &amp; H-bond free energies under P, T variations
+  </text>
+
+  <!-- Right panel: MLIP workflow -->
+  <rect x="492" y="92" width="274" height="316" rx="8" fill="#F8F5EE" stroke="#E2DAC8" stroke-width="1.2"/>
+  <text x="510" y="118" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#14263D">
+    2. MLIP &amp; Enhanced Sampling
+  </text>
+
+  <rect x="524" y="146" width="210" height="44" rx="6" fill="#14263D"/>
+  <text x="629" y="173" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#F8F5EE">Ab Initio Reference (DFT)</text>
+
+  <line x1="629" y1="190" x2="629" y2="212" stroke="#745D28" stroke-width="2"/>
+  <polygon points="629,216 624,207 634,207" fill="#745D28"/>
+
+  <rect x="524" y="216" width="210" height="44" rx="6" fill="#B39A63"/>
+  <text x="629" y="243" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#14263D">ML Interatomic Potential</text>
+
+  <line x1="629" y1="260" x2="629" y2="282" stroke="#745D28" stroke-width="2"/>
+  <polygon points="629,286 624,277 634,277" fill="#745D28"/>
+
+  <rect x="524" y="286" width="210" height="44" rx="6" fill="#2C5282"/>
+  <text x="629" y="313" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#F8F5EE">Nanosecond+ Biomolecular MD</text>
+
+  <rect x="510" y="346" width="238" height="44" rx="6" fill="#FFFDF9" stroke="#D9D1C0"/>
+  <text x="629" y="372" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#515C6A">
+    Objective Summary · No unpublished data
+  </text>
+</svg>

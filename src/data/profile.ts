@@ -21,14 +21,19 @@ export interface TeachingEntry {
   status: 'verified' | 'candidate';
 }
 
-export interface GalleryEntry {
+export interface GalleryPhoto {
+  src: string;
+  alt: string;
+}
+
+export interface GalleryEvent {
   id: string;
   title: string;
+  location: string;
   year: string;
   caption: string;
-  image: string;
-  alt: string;
   featured: boolean;
+  photos: GalleryPhoto[];
 }
 
 export const PROFILE_DATA = {
@@ -113,87 +118,192 @@ export const PROFILE_DATA = {
     environments: ['Linux (HPC / Slurm)', 'Windows'],
   },
 
-  galleryItems: [
+  galleryEvents: [
     {
       id: 'smcb-2025',
       title: 'SMCB 2025, TIFR Hyderabad',
+      location: 'TIFR Hyderabad',
       year: '2025',
-      caption: 'Receiving Best Poster Award from Prof. Biman Bagchi at SMCB 2025, TIFR Hyderabad.',
-      image: '/images/gallery/smcb-2025.webp',
-      alt: 'Pankaj Adhikary receiving the Best Poster Award at SMCB 2025, TIFR Hyderabad',
+      caption: 'Receiving the Best Poster Award from Prof. Biman Bagchi at SMCB 2025, TIFR Hyderabad.',
       featured: true,
+      photos: [
+        { src: '/images/gallery/smcb-2025-01.webp', alt: 'Pankaj Adhikary receiving Best Poster Award from Prof. Biman Bagchi at SMCB 2025, TIFR Hyderabad (1/3)' },
+        { src: '/images/gallery/smcb-2025-02.webp', alt: 'SMCB 2025 award presentation and poster session at TIFR Hyderabad (2/3)' },
+        { src: '/images/gallery/smcb-2025-03.webp', alt: 'SMCB 2025 conference moment at TIFR Hyderabad (3/3)' },
+      ],
     },
     {
-      id: 'grc-2025',
-      title: 'GRC Chemistry & Physics of Liquids',
+      id: 'vgdc-thermo-2025',
+      title: 'Teaching Thermodynamics at VGDC',
+      location: 'Visvodaya Govt. Degree College, Venkatagiri',
       year: '2025',
-      caption: 'Gordon Research Conference on Chemistry & Physics of Liquids (2025).',
-      image: '/images/gallery/grc-2025.webp',
-      alt: 'Gordon Research Conference on Chemistry and Physics of Liquids, 2025',
-      featured: true,
+      caption: 'Teaching Thermodynamics to B.Sc. students at Visvodaya Government Degree College (2025).',
+      featured: false,
+      photos: [
+        { src: '/images/gallery/vgdc-thermo-2025-01.webp', alt: 'Pankaj Adhikary teaching Thermodynamics to B.Sc. students at VGDC, 2025' },
+      ],
     },
     {
       id: 'harvard-2025',
       title: 'Harvard University Visit',
+      location: 'Cambridge, MA, USA',
       year: '2025',
       caption: 'Academic visit at Harvard University (2025).',
-      image: '/images/gallery/harvard-2025.webp',
-      alt: 'Harvard University campus visit, 2025',
+      featured: true,
+      photos: Array.from({ length: 10 }, (_, i) => ({
+        src: `/images/gallery/harvard-2025-${String(i + 1).padStart(2, '0')}.webp`,
+        alt: `Academic visit at Harvard University, 2025 (${i + 1}/10)`,
+      })),
+    },
+    {
+      id: 'harvard-art-museum-2025',
+      title: 'Harvard Art Museum',
+      location: 'Cambridge, MA, USA',
+      year: '2025',
+      caption: 'At the Harvard Art Museum (2025).',
       featured: false,
+      photos: [
+        { src: '/images/gallery/harvard-art-museum-2025-01.webp', alt: 'At Harvard Art Museum, 2025' },
+      ],
     },
     {
       id: 'mit-2025',
       title: 'Massachusetts Institute of Technology (MIT)',
+      location: 'Cambridge, MA, USA',
       year: '2025',
       caption: 'Academic visit at MIT (2025).',
-      image: '/images/gallery/mit-2025.webp',
-      alt: 'Massachusetts Institute of Technology campus visit, 2025',
       featured: false,
+      photos: Array.from({ length: 10 }, (_, i) => ({
+        src: `/images/gallery/mit-2025-${String(i + 1).padStart(2, '0')}.webp`,
+        alt: `Academic visit at Massachusetts Institute of Technology (MIT), 2025 (${i + 1}/10)`,
+      })),
+    },
+    {
+      id: 'grc-2025',
+      title: 'GRC Chemistry & Physics of Liquids',
+      location: 'Gordon Research Conference, USA',
+      year: '2025',
+      caption: 'Gordon Research Conference on Chemistry & Physics of Liquids (2025).',
+      featured: true,
+      photos: Array.from({ length: 3 }, (_, i) => ({
+        src: `/images/gallery/grc-2025-${String(i + 1).padStart(2, '0')}.webp`,
+        alt: `Gordon Research Conference on Chemistry & Physics of Liquids, 2025 (${i + 1}/3)`,
+      })),
+    },
+    {
+      id: 'umass-boston-2025',
+      title: 'UMass Boston Visit',
+      location: 'Boston, MA, USA',
+      year: '2025',
+      caption: 'At UMass Boston (2025).',
+      featured: false,
+      photos: Array.from({ length: 7 }, (_, i) => ({
+        src: `/images/gallery/umass-boston-2025-${String(i + 1).padStart(2, '0')}.webp`,
+        alt: `Academic visit at UMass Boston, 2025 (${i + 1}/7)`,
+      })),
     },
     {
       id: 'bose-2025',
-      title: 'Bose Institute Symposium',
+      title: 'Interdisciplinary Horizons of Physical Chemistry',
+      location: 'Bose Institute, Kolkata',
       year: '2025',
-      caption: 'Interdisciplinary Horizons of Physical Chemistry, Bose Institute (2025).',
-      image: '/images/gallery/bose-2025.webp',
-      alt: 'Interdisciplinary Horizons of Physical Chemistry 2025 at Bose Institute',
+      caption: 'Interdisciplinary Horizons of Physical Chemistry 2025 at Bose Institute, Kolkata.',
       featured: false,
+      photos: [
+        { src: '/images/gallery/bose-2025-01.webp', alt: 'Interdisciplinary Horizons of Physical Chemistry 2025 at Bose Institute' },
+      ],
     },
     {
       id: 'ibs-2025',
-      title: 'IBS 47th Meet, IIT Madras',
+      title: 'IBS 47th Meet 2025, IIT Madras',
+      location: 'IIT Madras, Chennai',
       year: '2025',
-      caption: 'Indian Biophysical Society (IBS) 47th Meet, IIT Madras (2025).',
-      image: '/images/gallery/ibs-2025.webp',
-      alt: 'Indian Biophysical Society 47th Meet 2025 at IIT Madras',
+      caption: 'At IBS 47th Meet 2025, IIT Madras — with Prof. Joan Emma Shea.',
       featured: false,
+      photos: [
+        { src: '/images/gallery/ibs-2025-01.webp', alt: 'With Prof. Joan Emma Shea at IBS 47th Meet 2025, IIT Madras' },
+      ],
     },
     {
       id: 'smcb-2024',
       title: 'SMCB-2024, IIT Tirupati',
+      location: 'IIT Tirupati',
       year: '2024',
-      caption: 'SMCB-2024 at IIT Tirupati (Best Poster Award).',
-      image: '/images/gallery/smcb-2024.webp',
-      alt: 'SMCB-2024 Best Poster Award ceremony at IIT Tirupati',
+      caption: 'Receiving Best Poster Award from Prof. K. N. Satyanarayana & Prof. Biman Bagchi at SMCB-2024, IIT Tirupati.',
       featured: false,
+      photos: Array.from({ length: 7 }, (_, i) => ({
+        src: `/images/gallery/smcb-2024-${String(i + 1).padStart(2, '0')}.webp`,
+        alt: `SMCB-2024 conference and Best Poster Award at IIT Tirupati (${i + 1}/7)`,
+      })),
     },
     {
-      id: 'vgdc-2025',
-      title: 'PMRF Teaching, VGDC Venkatagiri',
-      year: '2025',
-      caption: 'PMRF Teaching Assistantship at Visvodaya Government Degree College, Venkatagiri.',
-      image: '/images/gallery/vgdc-2025.webp',
-      alt: 'PMRF Teaching Assistantship at Visvodaya Government Degree College',
+      id: 'vgdc-pmrf-2024',
+      title: 'PMRF TA Duty, VGDC Venkatagiri',
+      location: 'Visvodaya Govt. Degree College, Venkatagiri',
+      year: '2024',
+      caption: 'At Visvodaya Government Degree College during PMRF Teaching Assistantship duty.',
       featured: false,
+      photos: [
+        { src: '/images/gallery/vgdc-pmrf-2024-01.webp', alt: 'At Visvodaya Government Degree College for PMRF TA duty' },
+      ],
+    },
+    {
+      id: 'tachyon-2024',
+      title: 'Tachyon Symposium 2024, IIT Tirupati',
+      location: 'IIT Tirupati',
+      year: '2024',
+      caption: 'Receiving Best Poster Award from Prof. K. N. Satyanarayana (Director, IIT Tirupati) at Tachyon Symposium 2024.',
+      featured: false,
+      photos: [
+        { src: '/images/gallery/tachyon-2024-01.webp', alt: 'Receiving Best Poster Award from Prof. K. N. Satyanarayana at Tachyon Symposium 2024, IITT (1/2)' },
+        { src: '/images/gallery/tachyon-2024-02.webp', alt: 'Tachyon Symposium 2024 at IIT Tirupati (2/2)' },
+      ],
+    },
+    {
+      id: 'mwqc-2024',
+      title: 'MWQC 2024, IIT Bombay',
+      location: 'IIT Bombay, Mumbai',
+      year: '2024',
+      caption: 'At IIT Bombay for MWQC 2024.',
+      featured: false,
+      photos: [
+        { src: '/images/gallery/mwqc-2024-01.webp', alt: 'At IIT Bombay, MWQC 2024 (1/2)' },
+        { src: '/images/gallery/mwqc-2024-02.webp', alt: 'At IIT Bombay, MWQC 2024 (2/2)' },
+      ],
+    },
+    {
+      id: 'kalyani-2024',
+      title: 'University of Kalyani, 2024',
+      location: 'Kalyani, West Bengal',
+      year: '2024',
+      caption: 'At University of Kalyani (2024).',
+      featured: false,
+      photos: [
+        { src: '/images/gallery/kalyani-2024-01.webp', alt: 'At University of Kalyani, 2024' },
+      ],
+    },
+    {
+      id: 'tcs-2023',
+      title: 'Theoretical Chemistry Symposium (TCS) 2023',
+      location: 'IIT Madras, Chennai',
+      year: '2023',
+      caption: 'Best Poster Awardees at Theoretical Chemistry Symposium 2023, IIT Madras.',
+      featured: false,
+      photos: Array.from({ length: 3 }, (_, i) => ({
+        src: `/images/gallery/tcs-2023-${String(i + 1).padStart(2, '0')}.webp`,
+        alt: `Best Poster Awardees at Theoretical Chemistry Symposium 2023, IIT Madras (${i + 1}/3)`,
+      })),
     },
     {
       id: 'biswas-group-2023',
       title: 'Biswas Research Group, IIT Tirupati',
+      location: 'IIT Tirupati',
       year: '2023',
       caption: 'Biswas Research Group, Department of Chemistry, IIT Tirupati (2023).',
-      image: '/images/gallery/biswas-group-2023.webp',
-      alt: 'Biswas Research Group at IIT Tirupati, 2023',
-      featured: true,
+      featured: false,
+      photos: [
+        { src: '/images/gallery/biswas-group-2023-01.webp', alt: 'Biswas Research Group at IIT Tirupati, 2023' },
+      ],
     },
-  ] satisfies GalleryEntry[],
+  ] satisfies GalleryEvent[],
 };

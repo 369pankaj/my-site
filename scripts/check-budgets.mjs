@@ -98,7 +98,7 @@ async function main() {
       }
     }
 
-    // Measure eager & initial hydrated island JS (excludes post-click dynamic imports like 3dmol/three/cytoscape/plotly)
+    // Measure eager & initial hydrated island JS (excludes post-click dynamic imports like cytoscape/plotly)
     const scriptSrcs = new Set();
     for (const m of html.matchAll(/<script[^>]+src="([^"]+)"/g)) {
       if (m[1].startsWith('/')) scriptSrcs.add(m[1]);
@@ -159,7 +159,7 @@ async function main() {
   const jsFiles = allFiles.filter((f) => f.includes(`${path.sep}_astro${path.sep}`) && f.endsWith('.js'));
   for (const jsFile of jsFiles) {
     const baseName = path.basename(jsFile);
-    if (/^(3Dmol|cytoscape\.esm)\./i.test(baseName)) continue;
+    if (/^(cytoscape\.esm)\./i.test(baseName)) continue;
     const code = await fs.readFile(jsFile, 'utf-8');
     if (/\bFunction\s*\(/.test(code) || /\beval\s*\(/.test(code)) {
       throw new Error(`Unsafe dynamic code evaluation (eval/Function) found in ${baseName}`);

@@ -1,32 +1,21 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import GallerySlideshow from '../../components/islands/GallerySlideshow';
 import { PROFILE_DATA } from '../../data/profile';
 import { getLocaleStaticPaths, t, type Locale } from '../../i18n/utils';
 
 export const getStaticPaths = getLocaleStaticPaths;
 const locale = Astro.params.locale as Locale;
 const base = `/${locale}`;
+const totalPhotos = PROFILE_DATA.galleryEvents.reduce((acc, ev) => acc + ev.photos.length, 0);
 ---
 <BaseLayout locale={locale} title={`${t(locale, 'nav.gallery')} — ${t(locale, 'brand.name')}`} currentPath={`${base}/gallery/`}>
   <section class="shell-container py-12">
     <p class="eyebrow">{t(locale, 'section.galleryEyebrow')}</p>
     <h1 class="font-display text-4xl font-bold mt-2 mb-3">{t(locale, 'section.galleryTitle')}</h1>
     <p class="text-ink-muted max-w-measure mb-8">
-      Curated academic, conference, and travel photography. All uploaded photographs pass through automated EXIF GPS/device metadata stripping (`scripts/strip-exif.py`) prior to publication.
+      All {totalPhotos} photographs across {PROFILE_DATA.galleryEvents.length} academic conferences, university visits, award ceremonies, and teaching milestones preserved from Pankaj Adhikary’s research archive. Every photograph is EXIF/GPS-stripped (<code class="font-mono text-xs">scripts/strip-exif.py</code>) prior to publication. Use card arrows, swipe, thumbnails, or full-screen slideshow mode to browse.
     </p>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      {PROFILE_DATA.galleryItems.map((item) => (
-        <figure class="editorial-card p-4 m-0 flex flex-col">
-          <div class="aspect-[16/10] rounded border border-border-soft bg-subtle overflow-hidden mb-3">
-            <img src={item.image} alt={item.alt} class="w-full h-full object-cover" loading="lazy" decoding="async" />
-          </div>
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <strong class="font-display text-lg text-ink leading-snug">{item.title}</strong>
-            <span class="tag-chip shrink-0">{item.year}</span>
-          </div>
-          <figcaption class="text-xs text-ink-muted">{item.caption}</figcaption>
-        </figure>
-      ))}
-    </div>
+    <GallerySlideshow client:visible events={PROFILE_DATA.galleryEvents} />
   </section>
 </BaseLayout>

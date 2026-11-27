@@ -25,7 +25,6 @@
     "@fontsource/inter": "5.3.0",
     "@fontsource/noto-sans-bengali": "5.3.0",
     "@fontsource/noto-sans-devanagari": "5.3.0",
-    "3dmol": "3.0.0",
     "astro": "5.18.2",
     "cytoscape": "3.35.0",
     "plotly.js-basic-dist-min": "4.3.0",

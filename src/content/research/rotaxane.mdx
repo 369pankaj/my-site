@@ -1,0 +1,45 @@
+---
+systemId: rotaxane
+locale: en
+title: Redox-Active [2]Rotaxane & Electrostatic Gating
+subtitle: Mechanically interlocked [2]rotaxane stabilised by Coulombic repulsion rather than bulky steric stoppers, probed by MD and metadynamics.
+status: preprint
+reviewStatus: verified
+methods:
+  - AMBER MD
+  - Metadynamics (PLUMED)
+  - RESP Force-Field Parameterization
+  - Electrostatic Gating
+relatedDois: []
+softwareIds:
+  - terminal-free-rotaxane
+tocImages:
+  - src: /images/research/toc-rotaxane.svg
+    alt: Table of Contents schematic of a viologen-terminated CBPQT4+ [2]rotaxane showing electrostatic gating barriers and its metadynamics free-energy profile
+    caption: Electrostatic gating mechanism in a redox-active viologen-terminated [2]rotaxane alongside the metadynamics free-energy profile across the threading coordinate.
+    provenance: Editorial TOC Schematic · ChemRxiv 2026
+preprintRef:
+  title: Viologen-Terminated Redox-Active [2]rotaxane Stabilised by Electrostatic Gating
+  authors: Kongki Gogoi, Pankaj Adhikary, Pavan Kumar Matsa, Gowtami Allada, Rajib Biswas, Sourav Chakraborty
+  venue: ChemRxiv Preprint
+  year: 2026
+  doi: 10.26434/chemrxiv.15002265/v1
+  url: https://doi.org/10.26434/chemrxiv.15002265/v1
+order: 3
+---
+
+## Scientific Motivation
+
+Mechanically interlocked molecules (MIMs), particularly rotaxanes, serve as foundational building blocks for molecular switches and nanoscale machines. Conventionally, rotaxanes prevent ring de-threading through large, sterically demanding terminal stopper groups. Exploring an alternative charge-gated strategy demonstrates how electrostatic (Coulombic) repulsion can replace steric bulk as the dominant barrier against mechanical disassembly.
+
+## ChemRxiv Preprint Highlights
+
+In *Viologen-Terminated Redox-Active [2]rotaxane Stabilised by Electrostatic Gating* (ChemRxiv, April 2026; DOI: `10.26434/chemrxiv.15002265/v1`), our collaborative work examines a redox-active [2]rotaxane in which terminal viologen units gate a tetra-cationic cyclobis(paraquat-*p*-phenylene) (`CBPQT⁴⁺`) macrocycle:
+
+- **Oxidised State Stabilisation:** Coulombic repulsion between the `CBPQT⁴⁺` ring and the cationic viologen termini mechanically locks the threaded architecture without oversized steric end-caps.
+- **Reduced State Resilience:** Upon reduction, complementary radical-ion pairing interactions maintain mechanical integrity even under thermal stimuli.
+- **Computational Free-Energy Mapping:** Atomistic AMBER molecular dynamics combined with PLUMED metadynamics reveals a deep free-energy minimum centered at the recognition site, confirming that electrostatic confinement governs the de-threading pathway alongside 1D/2D NMR, DOSY, mass spectrometry, electrochemistry, and UV/Vis/NIR characterization.
+
+## Open Parameterization & Simulation Tooling
+
+Reproducible RESP charge derivation scripts, AMBER `tleap` setup templates, and sanity-check helpers used for parameterization and enhanced sampling are openly maintained in `Terminal-Free-Rotaxane` (`github.com/369pankaj/Terminal-Free-Rotaxane`, MIT License).

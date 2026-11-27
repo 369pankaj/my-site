@@ -149,7 +149,10 @@ async function main() {
       '/bn/',
       '/hi/',
       '/en/publications/urea-water-vibrational-spectroscopy-2024/',
+      '/en/research/',
       '/en/research/urea/',
+      '/en/research/nanoconfinement/',
+      '/en/research/rotaxane/',
       '/en/search/',
       '/en/gallery/',
       '/en/contact/',
@@ -251,9 +254,11 @@ async function main() {
     const shots = [
       { file: 'qa-en-desktop.png', url: '/en/', w: 1440, h: 900, mobile: false, dark: false },
       { file: 'qa-en-mobile-320.png', url: '/en/', w: 320, h: 812, mobile: true, dark: false },
-      { file: 'qa-pub-detail-2024.png', url: '/en/publications/urea-water-vibrational-spectroscopy-2024/', w: 1440, h: 900, mobile: false, dark: false },
+      { file: 'qa-research-index.png', url: '/en/research/', w: 1440, h: 900, mobile: false, dark: false },
+      { file: 'qa-research-urea.png', url: '/en/research/urea/', w: 1440, h: 900, mobile: false, dark: false },
+      { file: 'qa-research-nanoconfinement.png', url: '/en/research/nanoconfinement/', w: 1440, h: 900, mobile: false, dark: false },
+      { file: 'qa-research-rotaxane.png', url: '/en/research/rotaxane/', w: 1440, h: 900, mobile: false, dark: false },
       { file: 'qa-gallery.png', url: '/en/gallery/', w: 1440, h: 900, mobile: false, dark: false },
-      { file: 'qa-contact.png', url: '/en/contact/', w: 1440, h: 900, mobile: false, dark: false },
       { file: 'qa-en-dark.png', url: '/en/', w: 1440, h: 900, mobile: false, dark: true },
     ];
     for (const s of shots) {

@@ -7,7 +7,7 @@ license: MIT
 releaseStatus: public-repo
 summary: Input files and parameterization scripts to generate AMBER force-field parameters for Rotaxane[2] and run molecular dynamics and metadynamics simulations.
 relatedSystems:
-  - proteins
+  - rotaxane
 verifiedAt: "2026-11-27"
 ---
 
