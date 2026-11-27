@@ -21,12 +21,29 @@ export interface TeachingEntry {
   status: 'verified' | 'candidate';
 }
 
+export interface GalleryEntry {
+  id: string;
+  title: string;
+  year: string;
+  caption: string;
+  image: string;
+  alt: string;
+  featured: boolean;
+}
+
 export const PROFILE_DATA = {
   name: 'Pankaj Adhikary',
   orcid: '0000-0001-8429-3266',
   googleScholarUrl: 'https://scholar.google.com/citations?user=cm9IjhkAAAAJ&hl=en',
   githubHandle: '369pankaj',
   githubUrl: 'https://github.com/369pankaj',
+  twitterHandle: '@PankajAdhikary8',
+  twitterUrl: 'https://twitter.com/PankajAdhikary8',
+  academicEmail: 'cy22d506@iittp.ac.in',
+  portrait: {
+    src: '/images/portrait.webp',
+    alt: 'Portrait photograph of Pankaj Adhikary, Computational Chemist at IIT Tirupati',
+  },
   institution: 'Department of Chemistry, Indian Institute of Technology Tirupati',
   institutionalAddress: 'Yerpedu–Venkatagiri Road, Tirupati – 517619, Andhra Pradesh, India',
   advisor: {
@@ -95,9 +112,87 @@ export const PROFILE_DATA = {
     environments: ['Linux (HPC / Slurm)', 'Windows'],
   },
 
-  galleryPlaceholders: [
-    { id: 'grc-2025', title: 'GRC Chemistry & Physics of Liquids (2025)', caption: 'Conference participation (EXIF-stripped photograph forthcoming).' },
-    { id: 'smcb-2025', title: 'SMCB-2025, TIFR Hyderabad', caption: 'Symposium on Modeling Chemical and Biological Systems (photograph forthcoming).' },
-    { id: 'iitt-campus', title: 'Biswas Research Group, IIT Tirupati', caption: 'Department of Chemistry, IIT Tirupati (group photograph forthcoming).' },
-  ],
+  galleryItems: [
+    {
+      id: 'smcb-2025',
+      title: 'SMCB 2025, TIFR Hyderabad',
+      year: '2025',
+      caption: 'Receiving Best Poster Award from Prof. Biman Bagchi at SMCB 2025, TIFR Hyderabad.',
+      image: '/images/gallery/smcb-2025.webp',
+      alt: 'Pankaj Adhikary receiving the Best Poster Award at SMCB 2025, TIFR Hyderabad',
+      featured: true,
+    },
+    {
+      id: 'grc-2025',
+      title: 'GRC Chemistry & Physics of Liquids',
+      year: '2025',
+      caption: 'Gordon Research Conference on Chemistry & Physics of Liquids (2025).',
+      image: '/images/gallery/grc-2025.webp',
+      alt: 'Gordon Research Conference on Chemistry and Physics of Liquids, 2025',
+      featured: true,
+    },
+    {
+      id: 'harvard-2025',
+      title: 'Harvard University Visit',
+      year: '2025',
+      caption: 'Academic visit at Harvard University (2025).',
+      image: '/images/gallery/harvard-2025.webp',
+      alt: 'Harvard University campus visit, 2025',
+      featured: false,
+    },
+    {
+      id: 'mit-2025',
+      title: 'Massachusetts Institute of Technology (MIT)',
+      year: '2025',
+      caption: 'Academic visit at MIT (2025).',
+      image: '/images/gallery/mit-2025.webp',
+      alt: 'Massachusetts Institute of Technology campus visit, 2025',
+      featured: false,
+    },
+    {
+      id: 'bose-2025',
+      title: 'Bose Institute Symposium',
+      year: '2025',
+      caption: 'Interdisciplinary Horizons of Physical Chemistry, Bose Institute (2025).',
+      image: '/images/gallery/bose-2025.webp',
+      alt: 'Interdisciplinary Horizons of Physical Chemistry 2025 at Bose Institute',
+      featured: false,
+    },
+    {
+      id: 'ibs-2025',
+      title: 'IBS 47th Meet, IIT Madras',
+      year: '2025',
+      caption: 'Indian Biophysical Society (IBS) 47th Meet, IIT Madras (2025).',
+      image: '/images/gallery/ibs-2025.webp',
+      alt: 'Indian Biophysical Society 47th Meet 2025 at IIT Madras',
+      featured: false,
+    },
+    {
+      id: 'smcb-2024',
+      title: 'SMCB-2024, IIT Tirupati',
+      year: '2024',
+      caption: 'SMCB-2024 at IIT Tirupati (Best Poster Award).',
+      image: '/images/gallery/smcb-2024.webp',
+      alt: 'SMCB-2024 Best Poster Award ceremony at IIT Tirupati',
+      featured: false,
+    },
+    {
+      id: 'vgdc-2025',
+      title: 'PMRF Teaching, VGDC Venkatagiri',
+      year: '2025',
+      caption: 'PMRF Teaching Assistantship at Visvodaya Government Degree College, Venkatagiri.',
+      image: '/images/gallery/vgdc-2025.webp',
+      alt: 'PMRF Teaching Assistantship at Visvodaya Government Degree College',
+      featured: false,
+    },
+    {
+      id: 'biswas-group-2023',
+      title: 'Biswas Research Group, IIT Tirupati',
+      year: '2023',
+      caption: 'Biswas Research Group, Department of Chemistry, IIT Tirupati (2023).',
+      image: '/images/gallery/biswas-group-2023.webp',
+      alt: 'Biswas Research Group at IIT Tirupati, 2023',
+      featured: true,
+    },
+  ] satisfies GalleryEntry[],
 };

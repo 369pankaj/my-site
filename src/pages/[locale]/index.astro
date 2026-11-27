@@ -54,6 +54,8 @@ const blogEntries = await getCollection('blog');
         reducedLabel={t(locale, 'hero.reducedMotion')}
         portraitBadge={t(locale, 'hero.portraitBadge')}
         portraitHint={t(locale, 'hero.portraitHint')}
+        portraitSrc={PROFILE_DATA.portrait.src}
+        portraitAlt={PROFILE_DATA.portrait.alt}
       />
     </div>
   </section>
@@ -210,13 +212,15 @@ const blogEntries = await getCollection('blog');
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {PROFILE_DATA.galleryPlaceholders.map((item) => (
+        {PROFILE_DATA.galleryItems.filter((item) => item.featured).map((item) => (
           <figure class="editorial-card p-4 m-0">
-            <div class="aspect-[16/10] rounded border border-dashed border-gold-line bg-subtle flex flex-col items-center justify-center p-4 text-center mb-3">
-              <span class="tag-chip badge-pending mb-2">Photo Forthcoming</span>
-              <span class="font-mono text-xs text-ink-muted">{item.title}</span>
+            <div class="aspect-[16/10] rounded border border-border-soft bg-subtle overflow-hidden mb-3">
+              <img src={item.image} alt={item.alt} class="w-full h-full object-cover" loading="lazy" decoding="async" />
             </div>
-            <figcaption class="text-xs text-ink-muted">{item.caption}</figcaption>
+            <figcaption class="text-xs text-ink-muted">
+              <strong class="block text-ink mb-0.5">{item.title}</strong>
+              {item.caption}
+            </figcaption>
           </figure>
         ))}
       </div>

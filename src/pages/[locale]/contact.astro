@@ -15,6 +15,7 @@ const vcardText = [
   'ORG:Indian Institute of Technology Tirupati;Department of Chemistry',
   'TITLE:Ph.D. Researcher (PMRF) — Computational Chemistry',
   'ADR;TYPE=WORK:;;Yerpedu-Venkatagiri Road;Tirupati;Andhra Pradesh;517619;India',
+  `EMAIL;TYPE=WORK:${PROFILE_DATA.academicEmail}`,
   `URL:https://orcid.org/${PROFILE_DATA.orcid}`,
   `NOTE:ORCID ${PROFILE_DATA.orcid} | GitHub @${PROFILE_DATA.githubHandle}`,
   'END:VCARD',
@@ -32,8 +33,9 @@ const vcardText = [
           {PROFILE_DATA.institution}<br />
           {PROFILE_DATA.institutionalAddress}
         </p>
-        <p class="font-mono text-xs text-gold-text m-0">
-          Institutional Directory: Department of Chemistry, IIT Tirupati (direct academic email and LinkedIn URL forthcoming).
+        <p class="text-sm text-ink-muted m-0">
+          <strong class="text-ink">Institutional Email:</strong>{' '}
+          <a href={`mailto:${PROFILE_DATA.academicEmail}`} class="font-mono">{PROFILE_DATA.academicEmail}</a>
         </p>
         <div>
           <button
@@ -52,7 +54,8 @@ const vcardText = [
         <a href={`https://orcid.org/${PROFILE_DATA.orcid}`} target="_blank" rel="noopener noreferrer">ORCID: {PROFILE_DATA.orcid} ↗</a>
         <a href={PROFILE_DATA.googleScholarUrl} target="_blank" rel="noopener noreferrer">Google Scholar Profile (External) ↗</a>
         <a href={PROFILE_DATA.githubUrl} target="_blank" rel="noopener noreferrer">GitHub: @{PROFILE_DATA.githubHandle} ↗</a>
-        <span class="font-mono text-xs text-ink-muted mt-2">No contact form backend at launch (static zero-cost privacy architecture).</span>
+        <a href={PROFILE_DATA.twitterUrl} target="_blank" rel="noopener noreferrer">X / Twitter: {PROFILE_DATA.twitterHandle} ↗</a>
+        <span class="font-mono text-xs text-ink-muted mt-2">No contact form backend at launch (static zero-cost privacy architecture). Personal Gmail &amp; hostel address intentionally excluded.</span>
       </div>
     </div>
   </section>

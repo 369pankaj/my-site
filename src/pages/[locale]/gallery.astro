@@ -15,11 +15,14 @@ const base = `/${locale}`;
       Curated academic, conference, and travel photography. All uploaded photographs pass through automated EXIF GPS/device metadata stripping (`scripts/strip-exif.py`) prior to publication.
     </p>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      {PROFILE_DATA.galleryPlaceholders.map((item) => (
-        <figure class="editorial-card p-4 m-0">
-          <div class="aspect-[16/10] rounded border border-dashed border-gold-line bg-subtle flex flex-col items-center justify-center p-4 text-center mb-3">
-            <span class="tag-chip badge-pending mb-2">Photo Forthcoming</span>
-            <span class="font-mono text-xs text-ink-muted">{item.title}</span>
+      {PROFILE_DATA.galleryItems.map((item) => (
+        <figure class="editorial-card p-4 m-0 flex flex-col">
+          <div class="aspect-[16/10] rounded border border-border-soft bg-subtle overflow-hidden mb-3">
+            <img src={item.image} alt={item.alt} class="w-full h-full object-cover" loading="lazy" decoding="async" />
+          </div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <strong class="font-display text-lg text-ink leading-snug">{item.title}</strong>
+            <span class="tag-chip shrink-0">{item.year}</span>
           </div>
           <figcaption class="text-xs text-ink-muted">{item.caption}</figcaption>
         </figure>

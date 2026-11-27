@@ -132,6 +132,8 @@ export interface MolecularHeroProps {
   reducedLabel: string;
   portraitBadge: string;
   portraitHint: string;
+  portraitSrc?: string;
+  portraitAlt?: string;
 }
 
 export default function MolecularHero(props: MolecularHeroProps) {
@@ -348,14 +350,26 @@ export default function MolecularHero(props: MolecularHeroProps) {
   return (
     <div ref={containerRef} className="editorial-card p-4">
       <div className="grid grid-cols-1 sm:grid-cols-[minmax(170px,190px)_minmax(0,1fr)] gap-4 items-stretch">
-        <div className="w-full min-w-0 min-h-[225px] rounded-md border border-dashed border-gold-line bg-subtle flex flex-col items-center justify-center text-center p-3 gap-2">
-          <svg className="w-12 h-12 text-gold-text opacity-85" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-            <circle cx="32" cy="23" r="10" />
-            <path d="M 14 54 C 14 42 22 36 32 36 C 42 36 50 42 50 54" />
-          </svg>
-          <span className="tag-chip badge-pending text-[11px]">{props.portraitBadge}</span>
-          <span className="font-mono text-[11px] text-ink-muted leading-snug">{props.portraitHint}</span>
-        </div>
+        {props.portraitSrc ? (
+          <div className="w-full min-w-0 min-h-[225px] aspect-[4/5] rounded-md border border-border-soft bg-subtle overflow-hidden">
+            <img
+              src={props.portraitSrc}
+              alt={props.portraitAlt || 'Pankaj Adhikary'}
+              className="w-full h-full object-cover object-top"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        ) : (
+          <div className="w-full min-w-0 min-h-[225px] rounded-md border border-dashed border-gold-line bg-subtle flex flex-col items-center justify-center text-center p-3 gap-2">
+            <svg className="w-12 h-12 text-gold-text opacity-85" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              <circle cx="32" cy="23" r="10" />
+              <path d="M 14 54 C 14 42 22 36 32 36 C 42 36 50 42 50 54" />
+            </svg>
+            <span className="tag-chip badge-pending text-[11px]">{props.portraitBadge}</span>
+            <span className="font-mono text-[11px] text-ink-muted leading-snug">{props.portraitHint}</span>
+          </div>
+        )}
 
         <div
           id="hero-scene-panel"

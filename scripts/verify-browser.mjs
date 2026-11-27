@@ -20,6 +20,7 @@ const MIME = {
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
+  '.webp': 'image/webp',
   '.webmanifest': 'application/manifest+json',
   '.sdf': 'text/plain; charset=utf-8',
   '.pdb': 'text/plain; charset=utf-8',
@@ -150,6 +151,7 @@ async function main() {
       '/en/publications/urea-water-vibrational-spectroscopy-2024/',
       '/en/research/urea/',
       '/en/search/',
+      '/en/gallery/',
       '/en/contact/',
       '/en/offline/',
     ];
@@ -250,6 +252,8 @@ async function main() {
       { file: 'qa-en-desktop.png', url: '/en/', w: 1440, h: 900, mobile: false, dark: false },
       { file: 'qa-en-mobile-320.png', url: '/en/', w: 320, h: 812, mobile: true, dark: false },
       { file: 'qa-pub-detail-2024.png', url: '/en/publications/urea-water-vibrational-spectroscopy-2024/', w: 1440, h: 900, mobile: false, dark: false },
+      { file: 'qa-gallery.png', url: '/en/gallery/', w: 1440, h: 900, mobile: false, dark: false },
+      { file: 'qa-contact.png', url: '/en/contact/', w: 1440, h: 900, mobile: false, dark: false },
       { file: 'qa-en-dark.png', url: '/en/', w: 1440, h: 900, mobile: false, dark: true },
     ];
     for (const s of shots) {
