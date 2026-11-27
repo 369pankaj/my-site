@@ -41,3 +41,11 @@ This ledger records every architectural, design, content, and deployment decisio
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **GATE-3** | **Public Content & Multilingual Baseline Approval** | **Approved** | 2026-11-27 | Owner | Approved public content, `/en/`, `/bn/`, `/hi/` routes, and placeholder policy for forthcoming portrait/gallery/email/LinkedIn assets. |
 | **QA-01..11** | **Phase 9 Independent QA Audit & Defect Remediation** | **Completed & Verified** | 2026-11-27 | Independent QA Subagent + Verification Suite | Eliminated `Function(...)` in search adapter; automated `postbuild-csp.mjs` `_headers` generation; decoded HTML entities in search fallbacks; measured true `<astro-island>` initial JS (`<= 69.45 KB gz`); fixed Creative Commons license extraction & per-country institution mapping in `sync-academics.ts`; enforced independent-first top-5 citing disclosure; excluded `/404/` & `/offline/` from sitemap; added WebGL availability probe before Three.js creation; added `search.test.ts` & `webgl.test.ts`. |
+
+---
+
+## Gate 4 & Phase 11: Deployment Approval & Handoff (2026-11-27)
+
+| ID | Decision / Milestone | Outcome | Date | Owner | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **GATE-4** | **Deployment Target & Final Asset Approval** | **Approved** | 2026-11-27 | Owner | Target GitHub repository set to `369pankaj/my-site` (`git@github.com:369pankaj/my-site.git`); Cloudflare Pages Free (`*.pages.dev`) selected for zero-cost static hosting; canonical LinkedIn profile `https://www.linkedin.com/in/pankaj-adhikary-591873189` (UTM parameters stripped) integrated across Contact, Footer, and vCard. |

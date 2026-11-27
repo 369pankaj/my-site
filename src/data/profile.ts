@@ -37,6 +37,7 @@ export const PROFILE_DATA = {
   googleScholarUrl: 'https://scholar.google.com/citations?user=cm9IjhkAAAAJ&hl=en',
   githubHandle: '369pankaj',
   githubUrl: 'https://github.com/369pankaj',
+  linkedinUrl: 'https://www.linkedin.com/in/pankaj-adhikary-591873189',
   twitterHandle: '@PankajAdhikary8',
   twitterUrl: 'https://twitter.com/PankajAdhikary8',
   academicEmail: 'cy22d506@iittp.ac.in',
