@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROFILE_DATA } from '../../data/profile';
+import { getLocaleStaticPaths, t, type Locale } from '../../i18n/utils';
+
+export const getStaticPaths = getLocaleStaticPaths;
+const locale = Astro.params.locale as Locale;
+const base = `/${locale}`;
+
+const vcardText = [
+  'BEGIN:VCARD',
+  'VERSION:3.0',
+  'N:Adhikary;Pankaj;;;',
+  'FN:Pankaj Adhikary',
+  'ORG:Indian Institute of Technology Tirupati;Department of Chemistry',
+  'TITLE:Ph.D. Researcher (PMRF) — Computational Chemistry',
+  'ADR;TYPE=WORK:;;Yerpedu-Venkatagiri Road;Tirupati;Andhra Pradesh;517619;India',
+  `URL:https://orcid.org/${PROFILE_DATA.orcid}`,
+  `NOTE:ORCID ${PROFILE_DATA.orcid} | GitHub @${PROFILE_DATA.githubHandle}`,
+  'END:VCARD',
+].join('\r\n');
+---
+<BaseLayout locale={locale} title={`${t(locale, 'nav.contact')} — ${t(locale, 'brand.name')}`} currentPath={`${base}/contact/`}>
+  <section class="shell-container py-12">
+    <p class="eyebrow">Institutional Contact &amp; Academic Profiles</p>
+    <h1 class="font-display text-4xl font-bold mt-2 mb-6">{t(locale, 'nav.contact')}</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+      <div class="editorial-card p-6 grid gap-3">
+        <h2 class="font-display text-2xl font-bold m-0">Institutional Address</h2>
+        <p class="text-sm text-ink-muted m-0">
+          {PROFILE_DATA.institution}<br />
+          {PROFILE_DATA.institutionalAddress}
+        </p>
+        <p class="font-mono text-xs text-gold-text m-0">
+          Institutional Directory: Department of Chemistry, IIT Tirupati (direct academic email and LinkedIn URL forthcoming).
+        </p>
+        <div>
+          <button
+            type="button"
+            id="download-vcard-btn"
+            data-vcard={vcardText}
+            class="px-4 py-2 rounded bg-ink text-[var(--text-on-navy)] text-xs font-semibold cursor-pointer"
+          >
+            Download Professional vCard (.vcf)
+          </button>
+        </div>
+      </div>
+
+      <div class="editorial-card p-6 grid gap-2 content-start">
+        <h2 class="font-display text-2xl font-bold m-0 mb-1">Academic Links</h2>
+        <a href={`https://orcid.org/${PROFILE_DATA.orcid}`} target="_blank" rel="noopener noreferrer">ORCID: {PROFILE_DATA.orcid} ↗</a>
+        <a href={PROFILE_DATA.googleScholarUrl} target="_blank" rel="noopener noreferrer">Google Scholar Profile (External) ↗</a>
+        <a href={PROFILE_DATA.githubUrl} target="_blank" rel="noopener noreferrer">GitHub: @{PROFILE_DATA.githubHandle} ↗</a>
+        <span class="font-mono text-xs text-ink-muted mt-2">No contact form backend at launch (static zero-cost privacy architecture).</span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const btn = document.getElementById('download-vcard-btn');
+    btn?.addEventListener('click', () => {
+      const content = btn.getAttribute('data-vcard') || '';
+      const blob = new Blob([content], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'pankaj-adhikary.vcf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</BaseLayout>

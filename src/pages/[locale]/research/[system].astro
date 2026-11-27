@@ -1,0 +1,85 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MoleculeViewer3D from '../../../components/islands/MoleculeViewer3D';
+import ScientificPlot from '../../../components/islands/ScientificPlot';
+import publicationsData from '../../../data/publications.json';
+import { LOCALES, t, type Locale } from '../../../i18n/utils';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('research');
+  return LOCALES.flatMap((locale) =>
+    entries.map((entry) => ({
+      params: { locale, system: entry.data.systemId },
+      props: { entry },
+    }))
+  );
+}
+
+const locale = Astro.params.locale as Locale;
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const base = `/${locale}`;
+const relatedPubs = publicationsData.publications.filter((p) => entry.data.relatedDois.includes(p.doi));
+const format = entry.data.moleculeFile.endsWith('.pdb') ? 'pdb' : 'sdf';
+---
+<BaseLayout locale={locale} title={`${entry.data.title} — ${t(locale, 'brand.name')}`} currentPath={`${base}/research/${entry.data.systemId}/`}>
+  <section class="shell-container py-12">
+    <p class="eyebrow">Molecular System · {entry.data.systemId.toUpperCase()}</p>
+    <h1 class="font-display text-4xl font-bold mt-2 mb-3">{entry.data.title}</h1>
+    <p class="text-ink-muted max-w-measure mb-4">{entry.data.subtitle}</p>
+    <div class="flex flex-wrap gap-2 mb-6">
+      <span class={`tag-chip ${entry.data.status === 'published' ? 'badge-verified' : 'badge-pending'}`}>
+        {entry.data.status === 'published' ? 'Verified Published Scope' : 'Ongoing Research Objective'}
+      </span>
+      {entry.data.methods.map((m) => <span class="tag-chip">{m}</span>)}
+    </div>
+
+    {locale !== 'en' && (
+      <div class="p-3 rounded bg-subtle border border-border-soft text-xs font-mono text-ink-muted mb-6">
+        {t(locale, 'fallback.notice')}
+      </div>
+    )}
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-8 items-start">
+      <article class="prose-measure">
+        <Content />
+      </article>
+
+      <aside class="grid gap-5">
+        <MoleculeViewer3D
+          client:visible
+          moleculeFile={entry.data.moleculeFile}
+          label={entry.data.moleculeLabel}
+          provenance={entry.data.moleculeProvenance}
+          format={format}
+        />
+
+        {entry.data.systemId === 'urea' && (
+          <ScientificPlot
+            client:visible
+            title="Published Vibrational Spectral Comparison"
+            xLabel="Frequency (cm⁻¹)"
+            yLabel="Normalized Intensity (a.u.)"
+          />
+        )}
+
+        {relatedPubs.length > 0 && (
+          <div class="editorial-card p-5">
+            <p class="eyebrow mb-2">Linked Publications</p>
+            <ul class="list-none p-0 m-0 grid gap-3">
+              {relatedPubs.map((p) => (
+                <li class="pb-3 border-b border-border-soft last:border-b-0 last:pb-0">
+                  <a href={`${base}/publications/${p.slug}/`} class="font-semibold text-sm text-ink no-underline hover:text-gold-text">
+                    {p.title}
+                  </a>
+                  <div class="font-mono text-xs text-ink-muted mt-1">{p.journal} ({p.year}) · {p.doi}</div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

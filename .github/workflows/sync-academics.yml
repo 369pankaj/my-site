@@ -1,0 +1,47 @@
+name: Weekly Academic Metadata Sync
+
+on:
+  schedule:
+    - cron: '0 3 * * 0' # Sunday 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-academics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run academic sync (Crossref, OpenAlex, ORCID)
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
+        run: npm run sync:academics
+
+      - name: Run unit tests & typecheck
+        run: npm test && npm run check
+
+      - name: Open Pull Request for review
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: 'chore(academics): weekly Crossref/OpenAlex/ORCID sync'
+          branch: chore/weekly-academic-sync
+          title: 'chore(academics): Weekly citation & ORCID metadata sync'
+          body: |
+            Automated weekly academic metadata sync.
+            - New ORCID DOIs (if any) are staged in `staging/pending-works.json` and require owner approval before adding to `src/data/publications-seed.json`.
+            - Verified snapshots updated atomically in `src/data/publications.json` and `src/data/citations.json`.

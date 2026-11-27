@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import publicationsData from '../../../data/publications.json';
+import citationsData from '../../../data/citations.json';
+import { getLocaleStaticPaths, t, type Locale } from '../../../i18n/utils';
+
+export const getStaticPaths = getLocaleStaticPaths;
+
+const locale = Astro.params.locale as Locale;
+const base = `/${locale}`;
+
+const byYear = new Map<number, number>();
+for (const p of publicationsData.publications) {
+  byYear.set(p.year, (byYear.get(p.year) ?? 0) + (p.citations.openalex.total ?? 0));
+}
+const yearBars = Array.from(byYear.entries()).sort((a, b) => a[0] - b[0]);
+const maxCites = Math.max(1, ...yearBars.map(([, c]) => c));
+const selfCitationCount = citationsData.citingWorks.filter((c) => c.isSelfCitation).length;
+---
+<BaseLayout locale={locale} title={`${t(locale, 'nav.publications')} — ${t(locale, 'brand.name')}`} currentPath={`${base}/publications/`}>
+  <section class="shell-container py-12">
+    <p class="eyebrow">{t(locale, 'section.pubsEyebrow')}</p>
+    <h1 class="font-display text-4xl font-bold mt-2 mb-3">{t(locale, 'nav.publications')} &amp; Citation Impact</h1>
+    <p class="font-mono text-xs text-ink-muted mb-6">
+      {t(locale, 'pub.lastSynced')}: {publicationsData.generatedAt.slice(0, 10)} · Snapshot source: Crossref REST + OpenAlex · Google Scholar linked externally only.
+    </p>
+
+    <!-- 0-KB build-time SVG citation summary by publication year -->
+    <div class="editorial-card p-5 mb-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+      <div>
+        <h2 class="font-display text-2xl font-bold mt-0 mb-2">Verified Citation Summary</h2>
+        <p class="text-sm text-ink-muted mb-3">
+          Total verified works: <strong>{publicationsData.publications.length}</strong> · Distinct citing works indexed in OpenAlex: <strong>{citationsData.citingWorks.length}</strong> ({selfCitationCount} self-citation{selfCitationCount === 1 ? '' : 's'}).
+        </p>
+        <p class="font-mono text-xs text-ink-muted m-0">Preprints (`arXiv:2507.21539`) are linked directly under their canonical journal record to prevent double-counting.</p>
+      </div>
+      <svg viewBox="0 0 280 110" class="w-full max-w-xs justify-self-center" role="img" aria-label="OpenAlex citations by publication year">
+        {yearBars.map(([yr, count], idx) => {
+          const barH = Math.round((count / maxCites) * 58);
+          const x = 45 + idx * 110;
+          return (
+            <g>
+              <rect x={x} y={72 - barH} width="44" height={Math.max(4, barH)} rx="3" fill="var(--accent-gold-decorative)" />
+              <text x={x + 22} y={66 - barH} text-anchor="middle" fill="var(--text-primary)" font-size="11" font-family="monospace">{count}</text>
+              <text x={x + 22} y="92" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-family="monospace">{yr}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+
+    <div class="grid gap-4">
+      {publicationsData.publications.map((pub) => (
+        <article class="editorial-card p-6">
+          <div class="flex flex-wrap gap-2 mb-2">
+            <span class="tag-chip badge-verified">{pub.journal} ({pub.year})</span>
+            <span class="tag-chip">{t(locale, 'pub.citationsCrossref')}: {pub.citations.crossref.count ?? t(locale, 'pub.unavailable')}</span>
+            <span class="tag-chip">
+              {t(locale, 'pub.citationsOpenAlex')}: {pub.citations.openalex.total ?? t(locale, 'pub.unavailable')}
+              {pub.citations.openalex.total !== null && ` (${pub.citations.openalex.independent} ${t(locale, 'pub.independent')} · ${pub.citations.openalex.self} ${t(locale, 'pub.self')})`}
+            </span>
+          </div>
+          <h2 class="font-display text-2xl font-bold m-0 mb-2">
+            <a href={`${base}/publications/${pub.slug}/`} class="no-underline hover:text-gold-text">{pub.title}</a>
+          </h2>
+          <p class="font-mono text-xs text-ink-muted m-0 mb-3">{pub.authors.join(', ')}</p>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border-soft">
+            <div class="flex flex-wrap gap-3 font-mono text-xs">
+              <a href={pub.url} target="_blank" rel="noopener noreferrer">DOI: {pub.doi}</a>
+              {pub.preprintLinks.map((pr) => (
+                <a href={pr.url} target="_blank" rel="noopener noreferrer">Preprint: {pr.label}</a>
+              ))}
+            </div>
+            <a href={`${base}/publications/${pub.slug}/`} class="text-sm font-semibold text-gold-text no-underline hover:underline">
+              Inspect Citing Papers &amp; Graph →
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

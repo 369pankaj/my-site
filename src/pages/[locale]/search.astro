@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SearchPanel from '../../components/search/SearchPanel';
+import { getLocaleStaticPaths, t, type Locale } from '../../i18n/utils';
+
+export const getStaticPaths = getLocaleStaticPaths;
+const locale = Astro.params.locale as Locale;
+const base = `/${locale}`;
+---
+<BaseLayout locale={locale} title={`${t(locale, 'search.title')} — ${t(locale, 'brand.name')}`} currentPath={`${base}/search/`}>
+  <section class="shell-container py-12 max-w-4xl">
+    <p class="eyebrow">Global Non-Generative Search</p>
+    <h1 class="font-display text-4xl font-bold mt-2 mb-2">{t(locale, 'search.title')}</h1>
+    <p class="text-ink-muted mb-6">{t(locale, 'search.subtitle')}</p>
+
+    <SearchPanel
+      client:load
+      locale={locale}
+      placeholder={t(locale, 'search.placeholder')}
+      allLabel={t(locale, 'search.all')}
+      noResultsLabel={t(locale, 'search.noResults')}
+      disclosureLabel={t(locale, 'search.disclosure')}
+    />
+  </section>
+</BaseLayout>

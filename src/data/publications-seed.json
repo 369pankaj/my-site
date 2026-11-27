@@ -1,0 +1,42 @@
+{
+  "ownerOrcid": "0000-0001-8429-3266",
+  "publications": [
+    {
+      "doi": "10.1063/5.0311674",
+      "slug": "urea-aggregation-spectral-signature-2026",
+      "systems": ["urea"],
+      "keywords": [
+        "urea",
+        "water",
+        "vibrational spectroscopy",
+        "infrared",
+        "force field",
+        "aggregation",
+        "hydrogen bond"
+      ],
+      "preprintLinks": [
+        {
+          "label": "arXiv:2507.21539 [cond-mat.soft]",
+          "url": "https://arxiv.org/abs/2507.21539",
+          "year": 2025
+        }
+      ],
+      "approved": true
+    },
+    {
+      "doi": "10.1016/j.chphi.2024.100609",
+      "slug": "urea-water-vibrational-spectroscopy-2024",
+      "systems": ["urea"],
+      "keywords": [
+        "urea",
+        "water",
+        "vibrational spectroscopy",
+        "hydrogen bond",
+        "osmolyte",
+        "solvation"
+      ],
+      "preprintLinks": [],
+      "approved": true
+    }
+  ]
+}

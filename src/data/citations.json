@@ -1,0 +1,206 @@
+{
+  "generatedAt": "2026-11-27T07:03:56.965Z",
+  "rankingVersion": "1.0.0",
+  "citingWorks": [
+    {
+      "id": "W7151920135",
+      "doi": "10.1063/5.0311674",
+      "title": "Vibrational spectral signature of water to probe the mystery of urea aggregation and validation of force fields",
+      "authors": [
+        "Pankaj Adhikary",
+        "Rajib Biswas"
+      ],
+      "year": 2026,
+      "venue": "The Journal of Chemical Physics",
+      "affiliations": [
+        "Indian Institute of Technology Tirupati"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "institutionsByCountry": {
+        "IN": [
+          "Indian Institute of Technology Tirupati"
+        ]
+      },
+      "citedPublicationDois": [
+        "10.1016/j.chphi.2024.100609"
+      ],
+      "isSelfCitation": true,
+      "relevanceScore": 0.6217,
+      "confidence": "high",
+      "rankingVersion": "1.0.0",
+      "evidence": "0.65×text(0.42) + 0.25×topic(1.00) + 0.10×recency(1.00)",
+      "url": "https://doi.org/10.1063/5.0311674"
+    },
+    {
+      "id": "W7225389709",
+      "doi": "10.1021/acs.chemrev.6c00269",
+      "title": "Two-Dimensional IR Spectroscopy: Mapping Structure and Dynamics in Complex Molecular Environments",
+      "authors": [
+        "Saptarsi Mondal",
+        "Jonggu Jeon",
+        "Minhaeng Cho",
+        "Carlos R. Baiz"
+      ],
+      "year": 2026,
+      "venue": "Chemical Reviews",
+      "affiliations": [
+        "Institute for Basic Science",
+        "Korea University",
+        "The University of Texas at Austin"
+      ],
+      "countries": [
+        "KR",
+        "US"
+      ],
+      "institutionsByCountry": {
+        "US": [
+          "The University of Texas at Austin"
+        ],
+        "KR": [
+          "Institute for Basic Science",
+          "Korea University"
+        ]
+      },
+      "citedPublicationDois": [
+        "10.1016/j.chphi.2024.100609"
+      ],
+      "isSelfCitation": false,
+      "relevanceScore": 0.304,
+      "confidence": "high",
+      "rankingVersion": "1.0.0",
+      "evidence": "0.65×text(0.12) + 0.25×topic(0.50) + 0.10×recency(1.00)",
+      "url": "https://doi.org/10.1021/acs.chemrev.6c00269"
+    },
+    {
+      "id": "W7123646286",
+      "doi": "10.1021/acs.jpclett.5c03560",
+      "title": "Mapping Nonlinear Solvation at the Air–Organic–Solution Interface Using an Azide Probe",
+      "authors": [
+        "Sean W. Parsons",
+        "Kenneth D. Judd",
+        "Dmitry B. Eremin",
+        "Valery V. Fokin",
+        "Jahan M. Dawlaty"
+      ],
+      "year": 2026,
+      "venue": "The Journal of Physical Chemistry Letters",
+      "affiliations": [
+        "University of Southern California"
+      ],
+      "countries": [
+        "US"
+      ],
+      "institutionsByCountry": {
+        "US": [
+          "University of Southern California"
+        ]
+      },
+      "citedPublicationDois": [
+        "10.1016/j.chphi.2024.100609"
+      ],
+      "isSelfCitation": false,
+      "relevanceScore": 0.2264,
+      "confidence": "high",
+      "rankingVersion": "1.0.0",
+      "evidence": "0.65×text(0.10) + 0.25×topic(0.25) + 0.10×recency(1.00)",
+      "url": "https://doi.org/10.1021/acs.jpclett.5c03560"
+    },
+    {
+      "id": "W4415424942",
+      "doi": "10.1063/5.0293633",
+      "title": "Correlations between ionic conductivity and co-solvent modulated water structure and dynamics in aqueous Zn-ion battery electrolytes",
+      "authors": [
+        "Sudipta Mitra",
+        "Ranjit Biswas"
+      ],
+      "year": 2025,
+      "venue": "The Journal of Chemical Physics",
+      "affiliations": [
+        "S.N. Bose National Centre for Basic Sciences"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "institutionsByCountry": {
+        "IN": [
+          "S.N. Bose National Centre for Basic Sciences"
+        ]
+      },
+      "citedPublicationDois": [
+        "10.1016/j.chphi.2024.100609"
+      ],
+      "isSelfCitation": false,
+      "relevanceScore": 0.1814,
+      "confidence": "high",
+      "rankingVersion": "1.0.0",
+      "evidence": "0.65×text(0.07) + 0.25×topic(0.25) + 0.10×recency(0.75)",
+      "url": "https://doi.org/10.1063/5.0293633"
+    }
+  ],
+  "edges": [
+    {
+      "sourceId": "W7151920135",
+      "sourceLabel": "The Journal of Chemical Physics (2026)",
+      "targetDoi": "10.1016/j.chphi.2024.100609",
+      "targetLabel": "Chemical Physics Impact (2024)",
+      "isSelfCitation": true
+    },
+    {
+      "sourceId": "W7225389709",
+      "sourceLabel": "Chemical Reviews (2026)",
+      "targetDoi": "10.1016/j.chphi.2024.100609",
+      "targetLabel": "Chemical Physics Impact (2024)",
+      "isSelfCitation": false
+    },
+    {
+      "sourceId": "W7123646286",
+      "sourceLabel": "The Journal of Physical Chemistry Letters (2026)",
+      "targetDoi": "10.1016/j.chphi.2024.100609",
+      "targetLabel": "Chemical Physics Impact (2024)",
+      "isSelfCitation": false
+    },
+    {
+      "sourceId": "W4415424942",
+      "sourceLabel": "The Journal of Chemical Physics (2025)",
+      "targetDoi": "10.1016/j.chphi.2024.100609",
+      "targetLabel": "Chemical Physics Impact (2024)",
+      "isSelfCitation": false
+    }
+  ],
+  "geography": {
+    "totalDistinctWorks": 4,
+    "unknownAffiliationWorks": 0,
+    "countries": [
+      {
+        "code": "IN",
+        "name": "India",
+        "count": 2,
+        "institutions": [
+          "Indian Institute of Technology Tirupati",
+          "S.N. Bose National Centre for Basic Sciences"
+        ]
+      },
+      {
+        "code": "US",
+        "name": "United States",
+        "count": 2,
+        "institutions": [
+          "The University of Texas at Austin",
+          "University of Southern California"
+        ]
+      },
+      {
+        "code": "KR",
+        "name": "South Korea",
+        "count": 1,
+        "institutions": [
+          "Institute for Basic Science",
+          "Korea University"
+        ]
+      }
+    ],
+    "denominatorNote": "Distinct citing works per country from OpenAlex recorded affiliations. Multi-country co-authored works count once per represented country; unknown affiliations are counted separately."
+  }
+}

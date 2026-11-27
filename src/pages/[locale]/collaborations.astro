@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROFILE_DATA } from '../../data/profile';
+import { getLocaleStaticPaths, t, type Locale } from '../../i18n/utils';
+
+export const getStaticPaths = getLocaleStaticPaths;
+const locale = Astro.params.locale as Locale;
+const base = `/${locale}`;
+---
+<BaseLayout locale={locale} title={`${t(locale, 'nav.collaborations')} — ${t(locale, 'brand.name')}`} currentPath={`${base}/collaborations/`}>
+  <section class="shell-container py-12">
+    <p class="eyebrow">Academic Network &amp; Postdoctoral Opportunities</p>
+    <h1 class="font-display text-4xl font-bold mt-2 mb-4">{t(locale, 'nav.collaborations')}</h1>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="editorial-card p-6">
+        <h2 class="font-display text-2xl font-bold mt-0 mb-3">Open Research Interests</h2>
+        <p class="text-sm text-ink-muted">{t(locale, 'hero.availText')}</p>
+        <ul class="text-sm text-ink-muted pl-5 grid gap-1.5 mt-3">
+          <li>Aqueous osmolyte and protein–cosolvent thermodynamics</li>
+          <li>Theoretical vibrational (IR / 2D-IR) spectroscopy</li>
+          <li>Classical polarizable force fields &amp; machine-learned potentials (MLIPs)</li>
+          <li>Water and ion permeation through nanoconfinements</li>
+        </ul>
+      </div>
+      <div class="editorial-card p-6">
+        <h2 class="font-display text-2xl font-bold mt-0 mb-3">Verified Research Group &amp; Co-authors</h2>
+        <ul class="list-none p-0 m-0 grid gap-2 text-sm">
+          <li class="pb-2 border-b border-border-soft">
+            <strong>{PROFILE_DATA.advisor.name}</strong> — Ph.D. Advisor, {PROFILE_DATA.advisor.group} (Verified co-author 2024, 2026)
+          </li>
+          <li class="pb-2 border-b border-border-soft">
+            <strong>Kambham Devendra Reddy</strong> — Co-author (<em>Chem. Phys. Impact</em>, 2024)
+          </li>
+          <li class="text-xs font-mono text-ink-muted">Verified co-authors listed from peer-reviewed publication metadata.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

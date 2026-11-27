@@ -1,0 +1,138 @@
+---
+import MonogramPA from './MonogramPA.astro';
+import { LOCALES, LOCALE_LABELS, switchLocalePath, t, type Locale } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const base = `/${locale}`;
+---
+<header class="sticky top-0 z-40 border-b border-border-soft bg-canvas/95 backdrop-blur-sm">
+  <div class="shell-container flex flex-wrap items-center justify-between gap-2 py-2.5 min-h-[64px]">
+    <a href={`${base}/`} class="inline-flex items-center gap-2.5 no-underline min-w-0 flex-1 sm:flex-initial">
+      <MonogramPA class="w-9 h-9 shrink-0 text-ink" />
+      <span class="flex flex-col leading-tight min-w-0">
+        <span class="font-display text-lg sm:text-xl font-bold text-ink truncate">{t(locale, 'brand.name')}</span>
+        <span class="hidden sm:block font-mono text-[11px] text-ink-muted">{t(locale, 'brand.sub')}</span>
+      </span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-5" aria-label="Primary navigation">
+      <a href={`${base}/`} class="text-sm font-medium text-ink-muted hover:text-ink no-underline py-1" aria-current={currentPath === `${base}/` ? 'page' : undefined}>{t(locale, 'nav.home')}</a>
+      <a href={`${base}/research/`} class="text-sm font-medium text-ink-muted hover:text-ink no-underline py-1" aria-current={currentPath.startsWith(`${base}/research/`) ? 'page' : undefined}>{t(locale, 'nav.research')}</a>
+      <a href={`${base}/publications/`} class="text-sm font-medium text-ink-muted hover:text-ink no-underline py-1" aria-current={currentPath.startsWith(`${base}/publications/`) ? 'page' : undefined}>{t(locale, 'nav.publications')}</a>
+      <a href={`${base}/software/`} class="text-sm font-medium text-ink-muted hover:text-ink no-underline py-1" aria-current={currentPath.startsWith(`${base}/software/`) ? 'page' : undefined}>{t(locale, 'nav.software')}</a>
+      <a href={`${base}/about/`} class="text-sm font-medium text-ink-muted hover:text-ink no-underline py-1" aria-current={currentPath.startsWith(`${base}/about/`) ? 'page' : undefined}>{t(locale, 'nav.about')}</a>
+      <details class="relative">
+        <summary class="list-none cursor-pointer text-sm font-medium text-ink-muted hover:text-ink py-1">
+          {t(locale, 'nav.more')} ▾
+        </summary>
+        <div class="absolute right-0 mt-2 w-48 rounded-md border border-border-strong bg-surface p-2 shadow-lg grid gap-0.5 z-50">
+          <a href={`${base}/teaching/`} class="px-2.5 py-1.5 rounded text-sm hover:bg-subtle no-underline">{t(locale, 'nav.teaching')}</a>
+          <a href={`${base}/blog/`} class="px-2.5 py-1.5 rounded text-sm hover:bg-subtle no-underline">{t(locale, 'nav.blog')}</a>
+          <a href={`${base}/achievements/`} class="px-2.5 py-1.5 rounded text-sm hover:bg-subtle no-underline">{t(locale, 'nav.achievements')}</a>
+          <a href={`${base}/collaborations/`} class="px-2.5 py-1.5 rounded text-sm hover:bg-subtle no-underline">{t(locale, 'nav.collaborations')}</a>
+          <a href={`${base}/gallery/`} class="px-2.5 py-1.5 rounded text-sm hover:bg-subtle no-underline">{t(locale, 'nav.gallery')}</a>
+          <a href={`${base}/contact/`} class="px-2.5 py-1.5 rounded text-sm hover:bg-subtle no-underline">{t(locale, 'nav.contact')}</a>
+        </div>
+      </details>
+    </nav>
+
+    <div class="flex flex-wrap items-center justify-end gap-1.5 w-full sm:w-auto pt-1 sm:pt-0 border-t sm:border-t-0 border-border-soft">
+      <a
+        href={`${base}/search/`}
+        class="inline-flex items-center justify-center min-h-[32px] px-2.5 rounded border border-border-strong bg-surface text-ink text-xs font-semibold no-underline hover:bg-subtle"
+        aria-label={t(locale, 'nav.search')}
+      >
+        ⌕ <span class="sr-only sm:not-sr-only sm:ml-1">{t(locale, 'nav.search')}</span>
+      </a>
+
+      <div class="inline-flex border border-border-strong rounded overflow-hidden" role="group" aria-label="Language selector">
+        {LOCALES.map((loc) => (
+          <a
+            href={switchLocalePath(currentPath, loc)}
+            hreflang={loc}
+            aria-current={loc === locale ? 'true' : undefined}
+            class={`px-2 py-1 text-xs font-semibold no-underline border-r last:border-r-0 border-border-soft ${
+              loc === locale ? 'bg-ink text-[var(--text-on-navy)]' : 'bg-surface text-ink-muted hover:bg-subtle'
+            }`}
+          >
+            {LOCALE_LABELS[loc].short}
+          </a>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        id="theme-toggle-btn"
+        data-to-dark={t(locale, 'theme.toDark')}
+        data-to-light={t(locale, 'theme.toLight')}
+        class="inline-flex items-center gap-1 min-h-[32px] px-2.5 rounded border border-border-strong bg-surface text-ink text-xs font-semibold cursor-pointer hover:bg-subtle"
+        aria-label="Toggle color theme"
+      >
+        <span id="theme-toggle-icon" aria-hidden="true">☾</span>
+        <span id="theme-toggle-label">{t(locale, 'theme.toDark')}</span>
+      </button>
+
+      <button
+        type="button"
+        id="mobile-nav-btn"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="lg:hidden inline-flex items-center min-h-[32px] px-2.5 rounded border border-border-strong bg-surface text-ink text-xs font-semibold cursor-pointer"
+      >
+        Menu
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav-drawer" class="lg:hidden border-t border-border-soft bg-surface p-4" hidden>
+    <div class="grid grid-cols-2 gap-2">
+      <a href={`${base}/`} class="px-3 py-2 rounded border border-border-soft text-sm no-underline">{t(locale, 'nav.home')}</a>
+      <a href={`${base}/research/`} class="px-3 py-2 rounded border border-border-soft text-sm no-underline">{t(locale, 'nav.research')}</a>
+      <a href={`${base}/publications/`} class="px-3 py-2 rounded border border-border-soft text-sm no-underline">{t(locale, 'nav.publications')}</a>
+      <a href={`${base}/software/`} class="px-3 py-2 rounded border border-border-soft text-sm no-underline">{t(locale, 'nav.software')}</a>
+      <a href={`${base}/about/`} class="px-3 py-2 rounded border border-border-soft text-sm no-underline">{t(locale, 'nav.about')}</a>
+      <a href={`${base}/teaching/`} class="px-3 py-2 rounded border border-border-soft text-sm no-underline">{t(locale, 'nav.teaching')}</a>
+      <a href={`${base}/blog/`} class="px-3 py-2 rounded border border-border-soft text-sm no-underline">{t(locale, 'nav.blog')}</a>
+      <a href={`${base}/achievements/`} class="px-3 py-2 rounded border border-border-soft text-sm no-underline">{t(locale, 'nav.achievements')}</a>
+      <a href={`${base}/collaborations/`} class="px-3 py-2 rounded border border-border-soft text-sm no-underline">{t(locale, 'nav.collaborations')}</a>
+      <a href={`${base}/gallery/`} class="px-3 py-2 rounded border border-border-soft text-sm no-underline">{t(locale, 'nav.gallery')}</a>
+      <a href={`${base}/contact/`} class="px-3 py-2 rounded border border-border-soft text-sm no-underline">{t(locale, 'nav.contact')}</a>
+      <a href={`${base}/search/`} class="px-3 py-2 rounded border border-border-soft text-sm no-underline">{t(locale, 'nav.search')}</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const themeBtn = document.getElementById('theme-toggle-btn');
+  const iconEl = document.getElementById('theme-toggle-icon');
+  const labelEl = document.getElementById('theme-toggle-label');
+  function syncThemeBtn() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (iconEl) iconEl.textContent = dark ? '☀' : '☾';
+    if (labelEl && themeBtn) {
+      labelEl.textContent = dark
+        ? (themeBtn.getAttribute('data-to-light') || 'Light')
+        : (themeBtn.getAttribute('data-to-dark') || 'Dark');
+    }
+  }
+  syncThemeBtn();
+  themeBtn?.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('pa-theme', next); } catch {}
+    syncThemeBtn();
+  });
+
+  const navBtn = document.getElementById('mobile-nav-btn');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  navBtn?.addEventListener('click', () => {
+    const open = navBtn.getAttribute('aria-expanded') === 'true';
+    navBtn.setAttribute('aria-expanded', String(!open));
+    if (drawer) drawer.hidden = open;
+  });
+</script>

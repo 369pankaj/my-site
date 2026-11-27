@@ -1,0 +1,38 @@
+---
+systemId: urea
+locale: en
+title: Aqueous Urea & Vibrational Spectroscopy
+subtitle: Probing urea solvation, self-aggregation, and water vibrational spectral signatures across force fields.
+status: published
+reviewStatus: verified
+methods:
+  - Molecular Dynamics
+  - Theoretical IR Spectroscopy
+  - Force-Field Validation
+relatedDois:
+  - 10.1063/5.0311674
+  - 10.1016/j.chphi.2024.100609
+softwareIds:
+  - hydrogen-bond-configurational-analysis
+moleculeFile: /data/molecules/urea.sdf
+moleculeLabel: Urea (CH₄N₂O) — Illustrative 3D Conformer
+moleculeProvenance: PubChem CID 1176
+order: 1
+---
+
+## Scientific Motivation
+
+External solutes typically perturb the tetrahedral hydrogen-bond network of liquid water. Urea, despite serving widely as a protein denaturant, produces remarkably subtle changes in bulk water vibrational spectroscopic signatures across concentrations. Understanding why water's spectral response remains nearly invariant—and whether standard force fields accurately capture urea self-aggregation—motivates our theoretical spectroscopy and molecular dynamics investigations.
+
+## Verified Published Findings
+
+- **Why does urea not alter the vibrational spectroscopic signatures of water?** (*Chemical Physics Impact*, **8**, 100609, 2024; DOI: `10.1016/j.chphi.2024.100609`): Investigated the microscopic origin of water's spectral insensitivity in aqueous urea solutions.
+- **Vibrational spectral signature of water to probe the mystery of urea aggregation and validation of force fields** (*The Journal of Chemical Physics*, **164**, 144901, 2026; DOI: `10.1063/5.0311674`; preprint `arXiv:2507.21539`): Examined how water vibrational spectral observables reveal urea aggregation behavior and discriminate among atomistic force-field parameterizations.
+
+## Implications & Tooling
+
+These findings connect experimental vibrational spectroscopy directly to atomistic hydrogen-bond geometry and force-field benchmarking. Our open Python pipeline (`Hydrogen-Bond-Configurational-Analysis`) is validated on 4 M urea/water trajectories using reversible-work hydrogen-bond free-energy analysis.
+
+## Approved Future Directions
+
+Broad ongoing objectives include systematic benchmarking of polarizable versus non-polarizable force fields, spectral decomposition in ternary cosolvent mixtures, and machine-learned interatomic potential (MLIP) validation. *(Only broad public objectives are listed; no unpublished results are displayed.)*

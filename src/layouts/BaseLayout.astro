@@ -1,0 +1,76 @@
+---
+import Header from '../components/chrome/Header.astro';
+import Footer from '../components/chrome/Footer.astro';
+import { LOCALES, switchLocalePath, t, type Locale } from '../i18n/utils';
+import '../styles/global.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/600.css';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description?: string;
+  currentPath: string;
+  noindex?: boolean;
+}
+
+const {
+  locale,
+  title,
+  description = t(locale, 'site.tagline'),
+  currentPath,
+  noindex = false,
+} = Astro.props;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://pankaj-adhikary.pages.dev';
+const canonicalUrl = `${siteUrl}${currentPath}`;
+const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+---
+<!doctype html>
+<html lang={locale} data-locale={locale}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="canonical" href={canonicalUrl} />
+  {LOCALES.map((loc) => (
+    <link rel="alternate" hreflang={loc} href={`${siteUrl}${switchLocalePath(currentPath, loc)}`} />
+  ))}
+  <link rel="alternate" hreflang="x-default" href={`${siteUrl}${switchLocalePath(currentPath, 'en')}`} />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <meta name="theme-color" content="#14243D" />
+  {locale === 'bn' && <link rel="stylesheet" href="/fonts/bn.css" />}
+  {locale === 'hi' && <link rel="stylesheet" href="/fonts/hi.css" />}
+  <script is:inline>
+    (function(){try{var t=localStorage.getItem('pa-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme','light');}}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+  </script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <a class="skip-link" href="#main-content">{t(locale, 'a11y.skip')}</a>
+  <Header locale={locale} currentPath={currentPath} />
+  <main id="main-content" class="flex-1" data-pagefind-body>
+    <slot />
+  </main>
+  <Footer locale={locale} />
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+  {cfToken && (
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={`{"token":"${cfToken}"}`}></script>
+  )}
+</body>
+</html>

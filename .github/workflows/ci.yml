@@ -1,0 +1,38 @@
+name: CI Verification & Release Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies (Linux parity)
+        run: npm ci
+
+      - name: Typecheck & Astro check
+        run: npm run check
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build static site & Pagefind search indexes
+        run: npm run build
+
+      - name: Enforce JS budget, privacy scan & link integrity
+        run: npm run check:budgets
+
+      - name: Upload built site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-preview
+          path: dist/

@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { LOCALES, t, type Locale } from '../../../i18n/utils';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return LOCALES.flatMap((locale) =>
+    posts.map((post) => ({
+      params: { locale, slug: post.data.slugId },
+      props: { post },
+    }))
+  );
+}
+
+const locale = Astro.params.locale as Locale;
+const { post } = Astro.props;
+const { Content } = await render(post);
+const base = `/${locale}`;
+---
+<BaseLayout locale={locale} title={`${post.data.title} — ${t(locale, 'brand.name')}`} currentPath={`${base}/blog/${post.data.slugId}/`}>
+  <section class="shell-container py-12">
+    <p class="eyebrow">{post.data.category} · {post.data.publishedDate}</p>
+    <h1 class="font-display text-4xl font-bold mt-2 mb-3 max-w-3xl">{post.data.title}</h1>
+    <p class="font-mono text-xs text-ink-muted mb-6">{post.data.sourceProvenance}</p>
+    {locale !== 'en' && (
+      <div class="p-3 rounded bg-subtle border border-border-soft text-xs font-mono text-ink-muted mb-6">
+        {t(locale, 'fallback.notice')}
+      </div>
+    )}
+    <article class="prose-measure">
+      <Content />
+    </article>
+  </section>
+</BaseLayout>

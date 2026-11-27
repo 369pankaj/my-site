@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROFILE_DATA } from '../../data/profile';
+import { getLocaleStaticPaths, t, type Locale } from '../../i18n/utils';
+
+export const getStaticPaths = getLocaleStaticPaths;
+const locale = Astro.params.locale as Locale;
+const base = `/${locale}`;
+---
+<BaseLayout locale={locale} title={`${t(locale, 'nav.gallery')} — ${t(locale, 'brand.name')}`} currentPath={`${base}/gallery/`}>
+  <section class="shell-container py-12">
+    <p class="eyebrow">{t(locale, 'section.galleryEyebrow')}</p>
+    <h1 class="font-display text-4xl font-bold mt-2 mb-3">{t(locale, 'section.galleryTitle')}</h1>
+    <p class="text-ink-muted max-w-measure mb-8">
+      Curated academic, conference, and travel photography. All uploaded photographs pass through automated EXIF GPS/device metadata stripping (`scripts/strip-exif.py`) prior to publication.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {PROFILE_DATA.galleryPlaceholders.map((item) => (
+        <figure class="editorial-card p-4 m-0">
+          <div class="aspect-[16/10] rounded border border-dashed border-gold-line bg-subtle flex flex-col items-center justify-center p-4 text-center mb-3">
+            <span class="tag-chip badge-pending mb-2">Photo Forthcoming</span>
+            <span class="font-mono text-xs text-ink-muted">{item.title}</span>
+          </div>
+          <figcaption class="text-xs text-ink-muted">{item.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

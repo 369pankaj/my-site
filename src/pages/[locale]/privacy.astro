@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLocaleStaticPaths, t, type Locale } from '../../i18n/utils';
+
+export const getStaticPaths = getLocaleStaticPaths;
+const locale = Astro.params.locale as Locale;
+const base = `/${locale}`;
+---
+<BaseLayout locale={locale} title={`${t(locale, 'nav.privacy')} — ${t(locale, 'brand.name')}`} currentPath={`${base}/privacy/`}>
+  <section class="shell-container py-12 prose-measure">
+    <p class="eyebrow">Privacy, Security &amp; Scientific Integrity</p>
+    <h1 class="font-display text-4xl font-bold mt-2 mb-4">{t(locale, 'nav.privacy')}</h1>
+    <ul>
+      <li><strong>Zero Tracking Cookies:</strong> This static platform sets no advertising, behavioral, or third-party tracking cookies. Theme preference is stored strictly locally in your browser (`localStorage`).</li>
+      <li><strong>Privacy-Friendly Analytics (Optional):</strong> When enabled at Gate 4, cookieless Cloudflare Web Analytics collects aggregate page-view counts without cross-site fingerprinting.</li>
+      <li><strong>Zero Runtime Third-Party API Calls:</strong> All fonts, molecular coordinates, and citation datasets are self-hosted (`connect-src 'self'`).</li>
+      <li><strong>Provenance &amp; Licensing:</strong> Citation metadata is synchronized weekly from Crossref, OpenAlex, and ORCID. Molecular hero visualizations are explicitly labeled illustrative structural representations rather than MD trajectories.</li>
+      <li><strong>EXIF &amp; Personal Data Protection:</strong> Residential addresses, personal phone numbers, unpublished manuscripts, and EXIF location tags are excluded from public builds.</li>
+    </ul>
+  </section>
+</BaseLayout>

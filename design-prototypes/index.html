@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en" data-locale="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pankaj Adhikary — Computational Chemistry &amp; Scientific Software (Gate 2 Prototype)</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var qTheme = params.get('theme');
+      var saved = null;
+      try { saved = localStorage.getItem('pa-theme'); } catch (e) {}
+      var theme = (qTheme === 'dark' || qTheme === 'light') ? qTheme : (saved === 'dark' ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Gate 2 Review Bar (Prototype Inspection Controls) -->
+  <div class="review-bar" role="region" aria-label="Gate 2 Visual Design Review Controls">
+    <div class="container review-bar-inner">
+      <div class="review-bar-label">
+        <span class="review-pill">GATE 2 PROTOTYPE</span>
+        <span>Visual Design &amp; Monogram Review — No Production Build Yet</span>
+      </div>
+      <div class="review-links">
+        <a class="review-link active" href="./index.html">1. Homepage</a>
+        <a class="review-link" href="./publication-detail.html">2. Publication Detail</a>
+        <a class="review-link" href="./research-urea.html">3. Research: Urea</a>
+        <a class="review-link" href="#monogram-drawer">Compare Monograms (A/B/C)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compact Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Pankaj Adhikary Home">
+        <span id="header-monogram-slot" class="brand-monogram" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brandName">Pankaj Adhikary</span>
+          <span class="brand-sub" data-i18n="brandSub">IIT Tirupati · Computational Chemistry</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a class="nav-link" href="./index.html" aria-current="page" data-i18n="navHome">Home</a>
+        <a class="nav-link" href="./research-urea.html" data-i18n="navResearch">Research</a>
+        <a class="nav-link" href="./publication-detail.html" data-i18n="navPublications">Publications</a>
+        <a class="nav-link" href="#software" data-i18n="navSoftware">Software</a>
+        <a class="nav-link" href="#timeline" data-i18n="navAbout">About</a>
+        <details class="nav-more">
+          <summary data-i18n="navMore">More ▾</summary>
+          <div class="nav-more-menu" role="menu">
+            <a href="#teaching" role="menuitem" data-i18n="navTeaching">Teaching &amp; Blog</a>
+            <a href="#timeline" role="menuitem" data-i18n="navAchievements">Achievements</a>
+            <a href="#contact-footer" role="menuitem" data-i18n="navCollaborations">Collaborations</a>
+            <a href="#gallery" role="menuitem" data-i18n="navGallery">Gallery</a>
+            <a href="#contact-footer" role="menuitem" data-i18n="navContact">Contact</a>
+          </div>
+        </details>
+      </nav>
+
+      <div class="header-controls">
+        <button class="icon-btn" type="button" id="search-preview-btn" aria-label="Global research search preview" title="Non-generative search preview">
+          <span>⌕</span>
+          <span class="sr-only" data-i18n="searchLabel">Search</span>
+        </button>
+
+        <div class="locale-group" role="group" aria-label="Language selector">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="bn" aria-pressed="false">বাং</button>
+          <button type="button" data-lang-btn="hi" aria-pressed="false">हि</button>
+        </div>
+
+        <button class="icon-btn" type="button" id="theme-toggle" aria-label="Toggle dark mode">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+          <span id="theme-label">Dark</span>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-links">
+        <a href="./index.html" data-i18n="navHome">Home</a>
+        <a href="./research-urea.html" data-i18n="navResearch">Research</a>
+        <a href="./publication-detail.html" data-i18n="navPublications">Publications</a>
+        <a href="#software" data-i18n="navSoftware">Software</a>
+        <a href="#timeline" data-i18n="navAbout">About</a>
+        <a href="#teaching" data-i18n="navTeaching">Teaching &amp; Blog</a>
+        <a href="#gallery" data-i18n="navGallery">Gallery</a>
+        <a href="#contact-footer" data-i18n="navContact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Portrait-Led Molecular Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow" data-i18n="heroEyebrow">Computational Chemist · Researcher · Scientific Software Developer</p>
+          <h1 id="hero-heading" class="hero-title font-display" data-i18n="heroName">Pankaj Adhikary</h1>
+          <p class="hero-tagline">“Exploring Molecular Science through Simulation, Spectroscopy &amp; AI”</p>
+          <p class="hero-bio" data-i18n="heroBio">
+            Ph.D. researcher (Prime Minister’s Research Fellow) in the Department of Chemistry at IIT Tirupati with Dr. Rajib Biswas. Investigating aqueous osmolyte solvation, protein–cosolvent thermodynamics, vibrational spectroscopy, classical polarizable force fields, and machine-learned interatomic potentials.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./research-urea.html" data-i18n="ctaResearch">Explore Research</a>
+            <a class="btn btn-secondary" href="#timeline" data-i18n="ctaProfile">Academic Profile</a>
+            <a class="btn btn-secondary" href="./publication-detail.html" data-i18n="ctaPubs">Publication Explorer</a>
+          </div>
+          <div class="availability-note">
+            <strong data-i18n="availLabel">Availability:</strong>
+            <span data-i18n="availText">Open to international postdoctoral opportunities and research collaborations in molecular simulation, computational spectroscopy, and MLIPs.</span>
+          </div>
+        </div>
+
+        <!-- Portrait + Interactive 5-Scene Illustrative Molecular Stage -->
+        <div class="hero-visual">
+          <div class="stage-frame" id="molecular-stage">
+            <div class="stage-top">
+              <div class="portrait-placeholder" aria-label="Portrait placeholder awaiting owner photo">
+                <svg class="portrait-silhouette" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <circle cx="32" cy="23" r="10" />
+                  <path d="M 14 54 C 14 42 22 36 32 36 C 42 36 50 42 50 54" />
+                </svg>
+                <span class="tag badge-pending">Portrait Pending</span>
+                <span class="portrait-caption">4:5 Approved Professional Portrait Slot (No AI-generated face; EXIF stripped on upload)</span>
+              </div>
+
+              <div class="molecule-viewport" role="region" aria-live="polite" aria-label="Illustrative molecular system visualization">
+                <div class="molecule-header">
+                  <span class="molecule-name" id="mol-title">Water (H₂O)</span>
+                  <span class="molecule-provenance" id="mol-prov">PubChem CID 962 · ∠104.5°</span>
+                </div>
+
+                <div class="molecule-svg-wrap" id="mol-canvas" tabindex="0" aria-label="Molecular diagram canvas; use Left and Right arrow keys to switch scenes, Space to pause">
+                  <!-- Populated dynamically by safe SVG builder below -->
+                </div>
+
+                <div class="illustrative-disclosure">
+                  <span>Illustrative structural visualization — not an MD trajectory</span>
+                  <span id="mol-status-text">Rotating (18s)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="scene-controls">
+              <div class="scene-tabs" role="tablist" aria-label="Molecular scenes">
+                <button class="scene-tab" type="button" role="tab" aria-selected="true" data-scene="0">1. Water</button>
+                <button class="scene-tab" type="button" role="tab" aria-selected="false" data-scene="1">2. Urea–Water</button>
+                <button class="scene-tab" type="button" role="tab" aria-selected="false" data-scene="2">3. TMAO–Water</button>
+                <button class="scene-tab" type="button" role="tab" aria-selected="false" data-scene="3">4. DMSO–Water</button>
+                <button class="scene-tab" type="button" role="tab" aria-selected="false" data-scene="4">5. Protein–Osmolyte</button>
+              </div>
+              <button class="btn btn-secondary btn-sm" type="button" id="scene-play-toggle" aria-pressed="false">Pause</button>
+            </div>
+            <div class="rotation-track" aria-hidden="true">
+              <div class="rotation-fill" id="rotation-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gate 2 Monogram Comparison Drawer -->
+    <section id="monogram-drawer" class="section" aria-labelledby="monogram-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Gate 2 Identity Selection</p>
+            <h2 id="monogram-heading" class="section-title font-display">PA Molecular Monogram Alternatives</h2>
+          </div>
+          <p class="card-meta">Click “Preview in Header” on any option to inspect it live in the top navigation.</p>
+        </div>
+
+        <div class="monogram-grid">
+          <article class="card">
+            <div class="section-header" style="margin-bottom: 0;">
+              <h3 class="card-title">Option A: H-Bond Lattice</h3>
+              <span class="tag badge-verified">Recommended</span>
+            </div>
+            <p class="card-meta">Editorial PA linked by a 104.5° water H-bond arc inside a minimal hexagonal lattice.</p>
+            <div class="monogram-preview-row monogram-light-bg" aria-label="Monogram A Light mode sizes">
+              <div data-monogram-preview="a" style="width:24px;height:24px;"></div>
+              <div data-monogram-preview="a" style="width:40px;height:40px;"></div>
+              <div data-monogram-preview="a" style="width:64px;height:64px;"></div>
+            </div>
+            <div class="monogram-preview-row monogram-dark-bg" aria-label="Monogram A Dark mode sizes">
+              <div data-monogram-preview="a" style="width:24px;height:24px;"></div>
+              <div data-monogram-preview="a" style="width:40px;height:40px;"></div>
+              <div data-monogram-preview="a" style="width:64px;height:64px;"></div>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button" data-select-monogram="a">Preview Option A in Header</button>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Option B: Molecular Seal</h3>
+            <p class="card-meta">Monograph-inspired academic seal framing an interlocking PA serif ligature.</p>
+            <div class="monogram-preview-row monogram-light-bg" aria-label="Monogram B Light mode sizes">
+              <div data-monogram-preview="b" style="width:24px;height:24px;"></div>
+              <div data-monogram-preview="b" style="width:40px;height:40px;"></div>
+              <div data-monogram-preview="b" style="width:64px;height:64px;"></div>
+            </div>
+            <div class="monogram-preview-row monogram-dark-bg" aria-label="Monogram B Dark mode sizes">
+              <div data-monogram-preview="b" style="width:24px;height:24px;"></div>
+              <div data-monogram-preview="b" style="width:40px;height:40px;"></div>
+              <div data-monogram-preview="b" style="width:64px;height:64px;"></div>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button" data-select-monogram="b">Preview Option B in Header</button>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Option C: Planar Dipole</h3>
+            <p class="card-meta">120° trigonal-planar C=O / NH₂ geometry underlying crisp geometric PA forms.</p>
+            <div class="monogram-preview-row monogram-light-bg" aria-label="Monogram C Light mode sizes">
+              <div data-monogram-preview="c" style="width:24px;height:24px;"></div>
+              <div data-monogram-preview="c" style="width:40px;height:40px;"></div>
+              <div data-monogram-preview="c" style="width:64px;height:64px;"></div>
+            </div>
+            <div class="monogram-preview-row monogram-dark-bg" aria-label="Monogram C Dark mode sizes">
+              <div data-monogram-preview="c" style="width:24px;height:24px;"></div>
+              <div data-monogram-preview="c" style="width:40px;height:40px;"></div>
+              <div data-monogram-preview="c" style="width:64px;height:64px;"></div>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button" data-select-monogram="c">Preview Option C in Header</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Four Research System Cards -->
+    <section class="section" aria-labelledby="research-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow" data-i18n="resEyebrow">Molecular Systems</p>
+            <h2 id="research-heading" class="section-title font-display" data-i18n="resHeading">Research Themes</h2>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="./research-urea.html">View Urea System Deep-Dive →</a>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <span class="tag badge-verified">Published (2024, 2026)</span>
+            <h3 class="card-title">Aqueous Urea</h3>
+            <p>Probing why urea preserves bulk-like water vibrational signatures while modulating concentration-dependent aggregation and force-field accuracy.</p>
+            <div class="tag-row">
+              <span class="tag">MD</span>
+              <span class="tag">IR Spectroscopy</span>
+              <span class="tag">Force Fields</span>
+            </div>
+            <a href="./research-urea.html">Open system page →</a>
+          </article>
+
+          <article class="card">
+            <span class="tag badge-pending">Objective Summary (Gate 3)</span>
+            <h3 class="card-title">Aqueous TMAO</h3>
+            <p>Broad objective: examining trimethylamine N-oxide hydration, H-bond free energies, and counteracting osmolyte thermodynamics.</p>
+            <div class="tag-row">
+              <span class="tag">PMF</span>
+              <span class="tag">Polarizable FF</span>
+            </div>
+            <span class="card-meta">Awaiting owner-approved public scope</span>
+          </article>
+
+          <article class="card">
+            <span class="tag badge-pending">Objective Summary (Gate 3)</span>
+            <h3 class="card-title">Aqueous DMSO</h3>
+            <p>Broad objective: characterizing dimethyl sulfoxide–water hydrogen-bond restructuring across mixing regimes and spectroscopic observables.</p>
+            <div class="tag-row">
+              <span class="tag">DFT / AIMD</span>
+              <span class="tag">Solvation</span>
+            </div>
+            <span class="card-meta">Awaiting owner-approved public scope</span>
+          </article>
+
+          <article class="card">
+            <span class="tag badge-pending">Objective Summary (Gate 3)</span>
+            <h3 class="card-title">Protein–Osmolyte &amp; MLIPs</h3>
+            <p>Broad objective: studying non-covalent stabilization/denaturation mechanisms, nanoconfinement permeation, and data-driven ML potentials.</p>
+            <div class="tag-row">
+              <span class="tag">Enhanced Sampling</span>
+              <span class="tag">MLIPs</span>
+            </div>
+            <span class="card-meta">Zero unpublished results shown</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Selected Verified Publications -->
+    <section class="section" aria-labelledby="pubs-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow" data-i18n="pubEyebrow">Peer-Reviewed Works · Crossref &amp; OpenAlex Verified</p>
+            <h2 id="pubs-heading" class="section-title font-display" data-i18n="pubHeading">Selected Publications</h2>
+          </div>
+          <span class="card-meta">Last verified sync: 2026-11-27 · Preprint linked cleanly</span>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="tag-row">
+              <span class="tag badge-verified">J. Chem. Phys. · 2026</span>
+              <span class="tag">Crossref: 0 · OpenAlex: 0</span>
+            </div>
+            <h3 class="card-title">Vibrational spectral signature of water to probe the mystery of urea aggregation and validation of force fields</h3>
+            <p class="card-meta"><strong>Pankaj Adhikary</strong>, Rajib Biswas · <em>The Journal of Chemical Physics</em> 164, 144901 (2026-04-08)</p>
+            <div class="tag-row">
+              <span class="font-mono card-meta">DOI: 10.1063/5.0311674</span>
+              <span class="font-mono card-meta">· Preprint: arXiv:2507.21539</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="tag-row">
+              <span class="tag badge-verified">Chemical Physics Impact · 2024</span>
+              <span class="tag">Crossref: 4 · OpenAlex: 4 (3 indep. + 1 self)</span>
+            </div>
+            <h3 class="card-title">Why does urea not alter the vibrational spectroscopic signatures of water?</h3>
+            <p class="card-meta"><strong>Pankaj Adhikary</strong>, Kambham Devendra Reddy, Rajib Biswas · <em>Chemical Physics Impact</em> 8, 100609 (2024-06) · CC BY-NC 4.0</p>
+            <div class="hero-actions" style="margin-bottom:0;">
+              <a class="btn btn-primary btn-sm" href="./publication-detail.html">Inspect Citation Explorer →</a>
+              <span class="font-mono card-meta" style="align-self:center;">DOI: 10.1016/j.chphi.2024.100609</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Scientific Software -->
+    <section id="software" class="section" aria-labelledby="soft-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Open Scientific Tooling · github.com/369pankaj</p>
+            <h2 id="soft-heading" class="section-title font-display">Scientific Software</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="tag-row">
+              <span class="tag">Python</span>
+              <span class="tag badge-pending">License: Unspecified</span>
+            </div>
+            <h3 class="card-title">Hydrogen-Bond-Configurational-Analysis</h3>
+            <p>Computes hydrogen-bond free energies (strengths) directly from GROMACS trajectories using the reversible-work / PMF formalism (Sapir &amp; Harries; Olgenblum et al.), validated on 4 M urea/water and generalized to TMAO, DMSO, betaine, and protein systems.</p>
+            <span class="card-meta">Public GitHub repository · Verified 2026-11-27</span>
+          </article>
+
+          <article class="card">
+            <div class="tag-row">
+              <span class="tag">Shell / Amber</span>
+              <span class="tag badge-verified">License: MIT</span>
+            </div>
+            <h3 class="card-title">Terminal-Free-Rotaxane</h3>
+            <p>Parameterization scripts and input workflows (`resp_opt_mk_esp.sh`, `tleap.in`, `quick_check.sh`) to generate AMBER force-field parameters for Rotaxane[2] MD and metadynamics simulations.</p>
+            <span class="card-meta">Public GitHub repository · Verified 2026-11-27</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Academic Timeline & Teaching Highlights -->
+    <section id="timeline" class="section" aria-labelledby="timeline-heading">
+      <div class="container grid-2">
+        <div>
+          <p class="eyebrow">Academic Profile (HTML Only)</p>
+          <h2 id="timeline-heading" class="section-title font-display" style="margin-bottom: var(--space-4);">Education &amp; Appointments</h2>
+          <ol class="timeline">
+            <li class="timeline-item">
+              <strong>Ph.D. Scholar (PMRF) — Chemistry</strong>
+              <div class="card-meta">IIT Tirupati · Aug 2022 – Present (Advisor: Dr. Rajib Biswas)</div>
+            </li>
+            <li class="timeline-item">
+              <strong>Project Assistant</strong>
+              <div class="card-meta">IIT Tirupati · Jan – Jul 2022 · Chaotropicity &amp; kosmotropicity of osmolytes</div>
+            </li>
+            <li class="timeline-item">
+              <strong>M.Sc. in Nanoscience &amp; Nanotechnology</strong>
+              <div class="card-meta">S. N. Bose Innovation Centre, University of Kalyani · 2019 – 2021</div>
+            </li>
+            <li class="timeline-item">
+              <strong>B.Sc. (Mathematics Hons, Chemistry, Physics)</strong>
+              <div class="card-meta">Ramsaday College, University of Calcutta · 2015 – 2018</div>
+            </li>
+          </ol>
+        </div>
+
+        <div id="teaching">
+          <p class="eyebrow">Pedagogy &amp; Technical Notes</p>
+          <h2 class="section-title font-display" style="margin-bottom: var(--space-4);">Teaching &amp; Tutorials</h2>
+          <div class="card">
+            <h3 class="card-title">Teaching Assistantships</h3>
+            <p class="card-meta">IIT Tirupati (`CY5210` Numerical Methods, `CY101L` Physical Chemistry), PMRF TA at VGDC Venkatagiri &amp; University of Kalyani (`NSP213`, `NST101`), and GATE (XE-A / GA) instruction.</p>
+            <div class="tag-row">
+              <span class="tag">OpenMM Conda Setup</span>
+              <span class="tag">Linux / HPC Guides</span>
+              <span class="tag">GATE XE-A Lectures</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Minimal Editorial Gallery Preview -->
+    <section id="gallery" class="section" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Conferences &amp; Field Notes</p>
+            <h2 id="gallery-heading" class="section-title font-display">Minimal Editorial Gallery</h2>
+          </div>
+          <span class="card-meta">EXIF location metadata stripped automatically · Rights confirmed at Gate 3</span>
+        </div>
+
+        <div class="grid-3">
+          <figure class="card" style="margin:0;">
+            <div class="portrait-placeholder" style="aspect-ratio:16/10;">
+              <span class="tag badge-pending">Image Slot 1</span>
+              <span class="portrait-caption">GRC Chemistry &amp; Physics of Liquids (2025)</span>
+            </div>
+            <figcaption class="card-meta">Gordon Research Conference on Chemistry &amp; Physics of Liquids, 2025.</figcaption>
+          </figure>
+
+          <figure class="card" style="margin:0;">
+            <div class="portrait-placeholder" style="aspect-ratio:16/10;">
+              <span class="tag badge-pending">Image Slot 2</span>
+              <span class="portrait-caption">SMCB 2025 · TIFR Hyderabad</span>
+            </div>
+            <figcaption class="card-meta">Symposium on Modeling Chemical and Biological Systems (SMCB-2025).</figcaption>
+          </figure>
+
+          <figure class="card" style="margin:0;">
+            <div class="portrait-placeholder" style="aspect-ratio:16/10;">
+              <span class="tag badge-pending">Image Slot 3</span>
+              <span class="portrait-caption">IIT Tirupati Campus &amp; Research Group</span>
+            </div>
+            <figcaption class="card-meta">Department of Chemistry, IIT Tirupati.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Contact & Links Footer -->
+  <footer id="contact-footer" class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="font-display" style="margin-top:0;">Pankaj Adhikary</h2>
+        <p class="card-meta">Department of Chemistry, Indian Institute of Technology Tirupati, Yerpedu–Venkatagiri Road, Tirupati – 517619, Andhra Pradesh, India.</p>
+        <p class="card-meta">Privacy-first static platform · Zero tracking cookies · Non-generative search at launch.</p>
+      </div>
+
+      <div>
+        <p class="eyebrow">Verified Profiles</p>
+        <ul class="footer-links">
+          <li><a href="https://orcid.org/0000-0001-8429-3266" target="_blank" rel="noopener noreferrer">ORCID: 0000-0001-8429-3266</a></li>
+          <li><a href="https://scholar.google.com/citations?user=cm9IjhkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar (External Link)</a></li>
+          <li><a href="https://github.com/369pankaj" target="_blank" rel="noopener noreferrer">GitHub: @369pankaj</a></li>
+          <li><span class="card-meta">LinkedIn: Pending exact URL (Gate 3)</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="eyebrow">Academic Contact</p>
+        <ul class="footer-links">
+          <li><span class="card-meta">Academic Email: Pending Gate 3 confirmation</span></li>
+          <li><button class="btn btn-secondary btn-sm" type="button" id="vcard-preview-btn">Preview vCard (.vcf)</button></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var MONOGRAMS = {
+        a: '<svg viewBox="0 0 64 64" width="100%" height="100%" fill="none"><polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="var(--accent-gold-decorative)" stroke-width="1.4" stroke-opacity="0.6"/><path d="M 24 41 Q 32 49 41 40" stroke="var(--accent-gold-decorative)" stroke-width="1.6" stroke-dasharray="2.5 2.5" stroke-linecap="round"/><path d="M 16 44 L 16 20 L 25 20 C 29.8 20 32.5 22.8 32.5 27 C 32.5 31.2 29.8 34 25 34 L 16 34" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="round"/><path d="M 32.5 44 L 40.5 20 L 48.5 44" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/><line x1="35.2" y1="36" x2="45.8" y2="36" stroke="var(--accent-gold-decorative)" stroke-width="2.1"/><circle cx="24" cy="41" r="2.1" fill="var(--accent-gold-decorative)"/><circle cx="41" cy="40" r="1.6" fill="currentColor"/><circle cx="32" cy="4" r="1.7" fill="var(--accent-gold-decorative)"/></svg>',
+        b: '<svg viewBox="0 0 64 64" width="100%" height="100%" fill="none"><circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.28"/><polygon points="32,6 54.5,19 54.5,45 32,58 9.5,45 9.5,19" stroke="var(--accent-gold-decorative)" stroke-width="1.4"/><circle cx="32" cy="6" r="1.8" fill="var(--accent-gold-decorative)"/><circle cx="54.5" cy="45" r="1.8" fill="var(--accent-gold-decorative)"/><circle cx="9.5" cy="45" r="1.8" fill="var(--accent-gold-decorative)"/><path d="M 18 43 L 18 21 L 26.5 21 C 31 21 33.5 23.6 33.5 27.6 C 33.5 31.6 31 34.2 26.5 34.2 L 18 34.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="round"/><line x1="15.5" y1="21" x2="20" y2="21" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="43" x2="20.5" y2="43" stroke="currentColor" stroke-width="2"/><path d="M 30.5 43 L 38.5 21 L 46.5 43" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/><line x1="33.2" y1="35.5" x2="43.8" y2="35.5" stroke="var(--accent-gold-decorative)" stroke-width="2.1"/><line x1="44" y1="43" x2="49" y2="43" stroke="currentColor" stroke-width="2"/></svg>',
+        c: '<svg viewBox="0 0 64 64" width="100%" height="100%" fill="none"><rect x="6" y="6" width="52" height="52" rx="4" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.25"/><line x1="32" y1="34" x2="32" y2="14" stroke="var(--accent-gold-decorative)" stroke-width="1.6"/><line x1="32" y1="34" x2="15" y2="44" stroke="var(--accent-gold-decorative)" stroke-width="1.5" stroke-dasharray="2.5 2.5"/><line x1="32" y1="34" x2="49" y2="44" stroke="var(--accent-gold-decorative)" stroke-width="1.5" stroke-dasharray="2.5 2.5"/><path d="M 17 44 L 17 19 L 26 19 C 30 19 32 21.5 32 25.5 C 32 29.5 30 32 26 32 L 17 32" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 33 44 L 41 19 L 49 44" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="35.8" y1="36.5" x2="46.2" y2="36.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="32" cy="14" r="2.1" fill="var(--accent-gold-decorative)"/><circle cx="32" cy="34" r="2" fill="var(--accent-gold-decorative)"/></svg>'
+      };
+
+      function setHeaderMonogram(key) {
+        var slot = document.getElementById('header-monogram-slot');
+        if (slot && MONOGRAMS[key]) slot.innerHTML = MONOGRAMS[key];
+      }
+      setHeaderMonogram('a');
+      document.querySelectorAll('[data-monogram-preview]').forEach(function (el) {
+        var k = el.getAttribute('data-monogram-preview');
+        if (MONOGRAMS[k]) el.innerHTML = MONOGRAMS[k];
+      });
+      document.querySelectorAll('[data-select-monogram]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setHeaderMonogram(btn.getAttribute('data-select-monogram'));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      /* Theme Toggle */
+      var themeBtn = document.getElementById('theme-toggle');
+      function syncThemeUI() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.getElementById('theme-icon').textContent = dark ? '☀' : '☾';
+        document.getElementById('theme-label').textContent = dark ? 'Light' : 'Dark';
+      }
+      syncThemeUI();
+      themeBtn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('pa-theme', next); } catch (e) {}
+        syncThemeUI();
+      });
+
+      /* Mobile Menu */
+      var menuBtn = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-drawer');
+      menuBtn.addEventListener('click', function () {
+        var open = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!open));
+        drawer.hidden = open;
+      });
+
+      /* EN / BN / HI Script Preview Dictionary (Sample UI verification) */
+      var I18N = {
+        en: {
+          brandName: 'Pankaj Adhikary',
+          brandSub: 'IIT Tirupati · Computational Chemistry',
+          navHome: 'Home', navResearch: 'Research', navPublications: 'Publications', navSoftware: 'Software', navAbout: 'About', navMore: 'More ▾',
+          navTeaching: 'Teaching & Blog', navAchievements: 'Achievements', navCollaborations: 'Collaborations', navGallery: 'Gallery', navContact: 'Contact',
+          heroEyebrow: 'Computational Chemist · Researcher · Scientific Software Developer',
+          heroName: 'Pankaj Adhikary',
+          heroBio: 'Ph.D. researcher (Prime Minister’s Research Fellow) in the Department of Chemistry at IIT Tirupati with Dr. Rajib Biswas. Investigating aqueous osmolyte solvation, protein–cosolvent thermodynamics, vibrational spectroscopy, classical polarizable force fields, and machine-learned interatomic potentials.',
+          ctaResearch: 'Explore Research', ctaProfile: 'Academic Profile', ctaPubs: 'Publication Explorer',
+          availLabel: 'Availability:', availText: 'Open to international postdoctoral opportunities and research collaborations in molecular simulation, computational spectroscopy, and MLIPs.',
+          resEyebrow: 'Molecular Systems', resHeading: 'Research Themes', pubEyebrow: 'Peer-Reviewed Works · Crossref & OpenAlex Verified', pubHeading: 'Selected Publications'
+        },
+        bn: {
+          brandName: 'পঙ্কজ অধিকারী',
+          brandSub: 'আইআইটি তিরুপতি · পরিগণনামূলক রসায়ন',
+          navHome: 'হোম', navResearch: 'গবেষণা', navPublications: 'প্রকাশনা', navSoftware: 'সফটওয়্যার', navAbout: 'পরিচিতি', navMore: 'আরও ▾',
+          navTeaching: 'শিক্ষাদান ও ব্লগ', navAchievements: 'সম্মাননা', navCollaborations: 'সহযোগিতা', navGallery: 'গ্যালারি', navContact: 'যোগাযোগ',
+          heroEyebrow: 'পরিগণনামূলক রসায়নবিদ · গবেষক · বৈজ্ঞানিক সফটওয়্যার নির্মাতা',
+          heroName: 'পঙ্কজ অধিকারী',
+          heroBio: 'আইআইটি তিরুপতির রসায়ন বিভাগে ড. রাজীব বিশ্বাসের তত্ত্বাবধানে পিএইচডি গবেষক (PMRF)। জলীয় অস্মোলাইট দ্রবণায়ন, প্রোটিন–সহদ্রাবক তাপগতিবিদ্যা, কম্পন বর্ণালিবীক্ষণ এবং মেশিন-লার্নড আন্তঃপারমাণবিক বিভব নিয়ে গবেষণা।',
+          ctaResearch: 'গবেষণা দেখুন', ctaProfile: 'একাডেমিক প্রোফাইল', ctaPubs: 'প্রকাশনা তালিকা',
+          availLabel: 'সহযোগিতা:', availText: 'আণবিক সিমুলেশন, কম্পিউটেশনাল স্পেকট্রোস্কোপি এবং MLIPs ক্ষেত্রে আন্তর্জাতিক পোস্টডক্টরাল ও যৌথ গবেষণার জন্য উন্মুক্ত।',
+          resEyebrow: 'আণবিক ব্যবস্থা', resHeading: 'গবেষণার বিষয়সমূহ', pubEyebrow: 'সম্মানিত সাময়িকী · Crossref ও OpenAlex যাচাইকৃত', pubHeading: 'নির্বাচিত প্রকাশনা'
+        },
+        hi: {
+          brandName: 'पंकज अधिकारी',
+          brandSub: 'आईआईटी तिरुपति · संगणनात्मक रसायन विज्ञान',
+          navHome: 'मुखपृष्ठ', navResearch: 'अनुसंधान', navPublications: 'प्रकाशन', navSoftware: 'सॉफ़्टवेयर', navAbout: 'परिचय', navMore: 'अधिक ▾',
+          navTeaching: 'शिक्षण व ब्लॉग', navAchievements: 'उपलब्धियां', navCollaborations: 'सहयोग', navGallery: 'गैलरी', navContact: 'संपर्क',
+          heroEyebrow: 'संगणनात्मक रसायनज्ञ · शोधकर्ता · वैज्ञानिक सॉफ़्टवेयर विकासकर्ता',
+          heroName: 'पंकज अधिकारी',
+          heroBio: 'आईआईटी तिरुपति के रसायन विज्ञान विभाग में डॉ. राजीब बिस्वास के मार्गदर्शन में पीएचडी शोधकर्ता (PMRF)। जलीय ऑस्मोलाइट विलायकन, प्रोटीन–सह-विलायक ऊष्मागतिकी, कंपन स्पेक्ट्रोस्कोपी तथा मशीन-लर्न्ड अंतर-परमाण्विक विभव पर शोध।',
+          ctaResearch: 'अनुसंधान देखें', ctaProfile: 'शैक्षणिक प्रोफ़ाइल', ctaPubs: 'प्रकाशन अन्वेषक',
+          availLabel: 'उपलब्धता:', availText: 'आणविक सिमुलेशन, संगणनात्मक स्पेक्ट्रोस्कोपी और MLIPs में अंतर्राष्ट्रीय पोस्टडॉक्टरल अवसरों व शोध सहयोग हेतु तत्पर।',
+          resEyebrow: 'आणविक प्रणालियाँ', resHeading: 'अनुसंधान विषय', pubEyebrow: 'समीक्षित शोध-पत्र · Crossref व OpenAlex सत्यापित', pubHeading: 'चयनित प्रकाशन'
+        }
+      };
+
+      document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var loc = btn.getAttribute('data-lang-btn');
+          document.documentElement.setAttribute('lang', loc);
+          document.documentElement.setAttribute('data-locale', loc);
+          document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-btn') === loc));
+          });
+          var dict = I18N[loc] || I18N.en;
+          document.querySelectorAll('[data-i18n]').forEach(function (node) {
+            var k = node.getAttribute('data-i18n');
+            if (dict[k]) node.textContent = dict[k];
+          });
+        });
+      });
+
+      /* 5 Scientifically Grounded Illustrative Molecular Scenes */
+      var SCENES = [
+        {
+          title: 'Water (H₂O)',
+          prov: 'PubChem CID 962 · ∠104.5°',
+          svg: '<svg class="molecule-svg" viewBox="0 0 260 140" role="img" aria-label="Water molecule schematic with 104.5 degree bond angle"><g class="mol-slow-spin"><line x1="130" y1="60" x2="92" y2="96" stroke="var(--text-primary)" stroke-width="3"/><line x1="130" y1="60" x2="168" y2="96" stroke="var(--text-primary)" stroke-width="3"/><path d="M 110 79 A 28 28 0 0 0 150 79" fill="none" stroke="var(--mol-hbond)" stroke-width="1.5" stroke-dasharray="3 2"/><text x="130" y="102" text-anchor="middle" fill="var(--text-secondary)" font-family="monospace" font-size="10">104.5°</text><circle cx="130" cy="60" r="14" fill="var(--mol-oxygen)"/><text x="130" y="64" text-anchor="middle" fill="#fff" font-family="monospace" font-size="11" font-weight="bold">O</text><circle cx="92" cy="96" r="9" fill="var(--mol-hydrogen)"/><text x="92" y="99" text-anchor="middle" fill="#14243D" font-family="monospace" font-size="9" font-weight="bold">H</text><circle cx="168" cy="96" r="9" fill="var(--mol-hydrogen)"/><text x="168" y="99" text-anchor="middle" fill="#14243D" font-family="monospace" font-size="9" font-weight="bold">H</text></g></svg>'
+        },
+        {
+          title: 'Urea–Water (CH₄N₂O · H₂O)',
+          prov: 'PubChem CID 1176 + 962 · Planar 120°',
+          svg: '<svg class="molecule-svg" viewBox="0 0 260 140" role="img" aria-label="Planar urea molecule with carbonyl H-bond to water"><g class="mol-slow-spin"><line x1="100" y1="74" x2="100" y2="40" stroke="var(--text-primary)" stroke-width="3.5"/><line x1="104" y1="74" x2="104" y2="40" stroke="var(--text-primary)" stroke-width="1.5"/><line x1="102" y1="74" x2="70" y2="96" stroke="var(--text-primary)" stroke-width="2.5"/><line x1="102" y1="74" x2="134" y2="96" stroke="var(--text-primary)" stroke-width="2.5"/><line x1="114" y1="36" x2="176" y2="44" stroke="var(--mol-hbond)" stroke-width="2" stroke-dasharray="4 3"/><line x1="186" y1="46" x2="210" y2="70" stroke="var(--text-primary)" stroke-width="2"/><circle cx="102" cy="74" r="11" fill="var(--mol-carbon)"/><text x="102" y="78" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10">C</text><circle cx="102" cy="36" r="12" fill="var(--mol-oxygen)"/><text x="102" y="40" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10">O</text><circle cx="70" cy="96" r="11" fill="var(--mol-nitrogen)"/><text x="70" y="100" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">NH₂</text><circle cx="134" cy="96" r="11" fill="var(--mol-nitrogen)"/><text x="134" y="100" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">NH₂</text><circle cx="186" cy="46" r="10" fill="var(--mol-oxygen)"/><text x="186" y="49" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">O</text><circle cx="210" cy="70" r="7" fill="var(--mol-hydrogen)"/></g></svg>'
+        },
+        {
+          title: 'TMAO–Water ((CH₃)₃NO · H₂O)',
+          prov: 'PubChem CID 1145 + 962 · Tetrahedral N⁺–O⁻',
+          svg: '<svg class="molecule-svg" viewBox="0 0 260 140" role="img" aria-label="TMAO tetrahedral zwitterion paired with water"><g class="mol-slow-spin"><line x1="115" y1="70" x2="155" y2="52" stroke="var(--text-primary)" stroke-width="3"/><line x1="115" y1="70" x2="80" y2="50" stroke="var(--text-primary)" stroke-width="2.5"/><line x1="115" y1="70" x2="85" y2="102" stroke="var(--text-primary)" stroke-width="2.5"/><line x1="115" y1="70" x2="128" y2="108" stroke="var(--text-primary)" stroke-width="2.5"/><line x1="166" y1="50" x2="206" y2="62" stroke="var(--mol-hbond)" stroke-width="2" stroke-dasharray="4 3"/><circle cx="115" cy="70" r="12" fill="var(--mol-nitrogen)"/><text x="115" y="74" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10">N⁺</text><circle cx="155" cy="52" r="11" fill="var(--mol-oxygen)"/><text x="155" y="56" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10">O⁻</text><circle cx="80" cy="50" r="10" fill="var(--mol-carbon)"/><text x="80" y="53" text-anchor="middle" fill="#fff" font-family="monospace" font-size="8">CH₃</text><circle cx="85" cy="102" r="10" fill="var(--mol-carbon)"/><text x="85" y="105" text-anchor="middle" fill="#fff" font-family="monospace" font-size="8">CH₃</text><circle cx="128" cy="108" r="10" fill="var(--mol-carbon)"/><text x="128" y="111" text-anchor="middle" fill="#fff" font-family="monospace" font-size="8">CH₃</text><circle cx="212" cy="64" r="9" fill="var(--mol-oxygen)"/><text x="212" y="67" text-anchor="middle" fill="#fff" font-family="monospace" font-size="8">H₂O</text></g></svg>'
+        },
+        {
+          title: 'DMSO–Water ((CH₃)₂SO · H₂O)',
+          prov: 'PubChem CID 679 + 962 · Pyramidal S=O',
+          svg: '<svg class="molecule-svg" viewBox="0 0 260 140" role="img" aria-label="DMSO trigonal pyramidal geometry with water"><g class="mol-slow-spin"><line x1="115" y1="74" x2="115" y2="38" stroke="var(--text-primary)" stroke-width="3.5"/><line x1="115" y1="74" x2="80" y2="100" stroke="var(--text-primary)" stroke-width="2.5"/><line x1="115" y1="74" x2="150" y2="100" stroke="var(--text-primary)" stroke-width="2.5"/><line x1="127" y1="38" x2="188" y2="48" stroke="var(--mol-hbond)" stroke-width="2" stroke-dasharray="4 3"/><circle cx="115" cy="74" r="13" fill="var(--mol-sulfur)"/><text x="115" y="78" text-anchor="middle" fill="#fff" font-family="monospace" font-size="11" font-weight="bold">S</text><circle cx="115" cy="38" r="11" fill="var(--mol-oxygen)"/><text x="115" y="42" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10">O</text><circle cx="80" cy="100" r="10" fill="var(--mol-carbon)"/><text x="80" y="103" text-anchor="middle" fill="#fff" font-family="monospace" font-size="8">CH₃</text><circle cx="150" cy="100" r="10" fill="var(--mol-carbon)"/><text x="150" y="103" text-anchor="middle" fill="#fff" font-family="monospace" font-size="8">CH₃</text><circle cx="196" cy="50" r="10" fill="var(--mol-oxygen)"/><text x="196" y="53" text-anchor="middle" fill="#fff" font-family="monospace" font-size="8">H₂O</text></g></svg>'
+        },
+        {
+          title: 'Protein–Osmolyte Context',
+          prov: 'Public PDB TBD (Gate 2/3) + Cosolvent Shell',
+          svg: '<svg class="molecule-svg" viewBox="0 0 260 140" role="img" aria-label="Illustrative protein backbone schematic surrounded by osmolyte and water markers"><g class="mol-slow-spin"><path d="M 48 92 C 68 30, 102 30, 118 74 C 134 118, 168 118, 190 52 C 200 32, 214 36, 222 52" fill="none" stroke="var(--text-primary)" stroke-width="6" stroke-linecap="round"/><path d="M 48 92 C 68 30, 102 30, 118 74 C 134 118, 168 118, 190 52 C 200 32, 214 36, 222 52" fill="none" stroke="var(--mol-hbond)" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="72" cy="40" r="6" fill="var(--mol-nitrogen)"/><circle cx="156" cy="102" r="6" fill="var(--mol-oxygen)"/><circle cx="196" cy="86" r="5" fill="var(--mol-carbon)"/><circle cx="52" cy="54" r="5" fill="var(--mol-oxygen)"/></g></svg>'
+        }
+      ];
+
+      var currentScene = 0;
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var paused = reducedMotion;
+      var elapsedMs = 0;
+      var PERIOD_MS = 18000;
+      var stageEl = document.getElementById('molecular-stage');
+      var playBtn = document.getElementById('scene-play-toggle');
+      var fillEl = document.getElementById('rotation-fill');
+      var statusEl = document.getElementById('mol-status-text');
+
+      function renderScene(idx) {
+        currentScene = (idx + SCENES.length) % SCENES.length;
+        var s = SCENES[currentScene];
+        document.getElementById('mol-title').textContent = s.title;
+        document.getElementById('mol-prov').textContent = s.prov;
+        document.getElementById('mol-canvas').innerHTML = s.svg;
+        document.querySelectorAll('.scene-tab').forEach(function (tab, i) {
+          tab.setAttribute('aria-selected', String(i === currentScene));
+        });
+        elapsedMs = 0;
+        fillEl.style.width = '0%';
+      }
+
+      function syncPlayUI() {
+        stageEl.classList.toggle('is-paused', paused);
+        playBtn.textContent = paused ? 'Resume' : 'Pause';
+        playBtn.setAttribute('aria-pressed', String(paused));
+        statusEl.textContent = reducedMotion ? 'Reduced Motion (Static)' : (paused ? 'Paused' : 'Rotating (18s)');
+      }
+
+      document.querySelectorAll('.scene-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          renderScene(Number(tab.getAttribute('data-scene')));
+        });
+      });
+
+      playBtn.addEventListener('click', function () {
+        paused = !paused;
+        syncPlayUI();
+      });
+
+      document.getElementById('mol-canvas').addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); renderScene(currentScene + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); renderScene(currentScene - 1); }
+        else if (e.key === ' ') { e.preventDefault(); paused = !paused; syncPlayUI(); }
+      });
+
+      renderScene(0);
+      syncPlayUI();
+
+      setInterval(function () {
+        if (paused || document.hidden) return;
+        elapsedMs += 200;
+        var pct = Math.min(100, (elapsedMs / PERIOD_MS) * 100);
+        fillEl.style.width = pct + '%';
+        if (elapsedMs >= PERIOD_MS) renderScene(currentScene + 1);
+      }, 200);
+
+      document.getElementById('search-preview-btn').addEventListener('click', function () {
+        alert('Non-generative Pagefind + Unicode NFC search launches in Phase 7 (no LLM/chatbot at launch).');
+      });
+      document.getElementById('vcard-preview-btn').addEventListener('click', function () {
+        alert('Downloadable .vcf vCard will contain only approved academic fields (name, IIT Tirupati affiliation, ORCID, approved academic email, LinkedIn).');
+      });
+    })();
+  </script>
+</body>
+</html>

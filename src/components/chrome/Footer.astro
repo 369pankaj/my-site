@@ -1,0 +1,40 @@
+---
+import { t, type Locale } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const base = `/${locale}`;
+---
+<footer class="bg-subtle border-t border-border-soft py-12 text-sm">
+  <div class="shell-container grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div>
+      <h2 class="font-display text-xl font-bold text-ink mt-0 mb-2">{t(locale, 'brand.name')}</h2>
+      <p class="text-xs text-ink-muted font-mono mb-2">
+        Department of Chemistry, Indian Institute of Technology Tirupati, Yerpedu–Venkatagiri Road, Tirupati – 517619, Andhra Pradesh, India.
+      </p>
+      <p class="text-xs text-ink-muted m-0">{t(locale, 'footer.privacyNote')}</p>
+    </div>
+
+    <div>
+      <p class="eyebrow mb-2">Verified Academic Profiles</p>
+      <ul class="list-none p-0 m-0 grid gap-1.5 text-sm">
+        <li><a href="https://orcid.org/0000-0001-8429-3266" target="_blank" rel="noopener noreferrer">ORCID: 0000-0001-8429-3266</a></li>
+        <li><a href="https://scholar.google.com/citations?user=cm9IjhkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar (External Link)</a></li>
+        <li><a href="https://github.com/369pankaj" target="_blank" rel="noopener noreferrer">GitHub: @369pankaj</a></li>
+        <li class="text-xs text-ink-muted font-mono">LinkedIn: Profile URL forthcoming</li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="eyebrow mb-2">Platform &amp; Contact</p>
+      <ul class="list-none p-0 m-0 grid gap-1.5 text-sm">
+        <li><a href={`${base}/contact/`}>{t(locale, 'nav.contact')} &amp; vCard (.vcf)</a></li>
+        <li><a href={`${base}/privacy/`}>{t(locale, 'nav.privacy')}</a></li>
+        <li><a href={`${base}/search/`}>{t(locale, 'nav.search')}</a></li>
+        <li class="text-xs text-ink-muted font-mono">Academic Email: Confirm via IIT Tirupati directory</li>
+      </ul>
+    </div>
+  </div>
+</footer>

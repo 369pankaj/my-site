@@ -1,0 +1,225 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MolecularHero from '../../components/islands/MolecularHero';
+import publicationsData from '../../data/publications.json';
+import { PROFILE_DATA } from '../../data/profile';
+import { getLocaleStaticPaths, t, type Locale } from '../../i18n/utils';
+
+export const getStaticPaths = getLocaleStaticPaths;
+
+const locale = Astro.params.locale as Locale;
+const base = `/${locale}`;
+
+const researchEntries = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+const softwareEntries = await getCollection('software');
+const blogEntries = await getCollection('blog');
+---
+<BaseLayout locale={locale} title={t(locale, 'site.title')} currentPath={`${base}/`}>
+  <!-- 1. Portrait-Led Molecular Hero -->
+  <section class="border-b border-border-soft py-10 lg:py-16">
+    <div class="shell-container grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8 items-center">
+      <div>
+        <p class="eyebrow mb-2">{t(locale, 'hero.eyebrow')}</p>
+        <h1 class="font-display text-4xl sm:text-5xl font-bold text-ink tracking-tight leading-tight m-0 mb-3">
+          {t(locale, 'brand.name')}
+        </h1>
+        <p class="font-display italic text-xl sm:text-2xl text-gold-text m-0 mb-4 leading-snug">
+          “{t(locale, 'site.tagline')}”
+        </p>
+        <p class="text-ink-muted max-w-[58ch] m-0 mb-6">{t(locale, 'hero.bio')}</p>
+        <div class="flex flex-wrap gap-3 mb-5">
+          <a href={`${base}/research/`} class="px-5 py-2.5 rounded bg-ink text-[var(--text-on-navy)] text-sm font-semibold no-underline hover:opacity-90">
+            {t(locale, 'hero.ctaResearch')}
+          </a>
+          <a href={`${base}/about/`} class="px-5 py-2.5 rounded border border-border-strong bg-surface text-ink text-sm font-semibold no-underline hover:bg-subtle">
+            {t(locale, 'hero.ctaProfile')}
+          </a>
+          <a href={`${base}/publications/`} class="px-5 py-2.5 rounded border border-border-strong bg-surface text-ink text-sm font-semibold no-underline hover:bg-subtle">
+            {t(locale, 'hero.ctaPublications')}
+          </a>
+        </div>
+        <div class="p-3.5 rounded-r bg-subtle border-l-4 border-gold-line text-sm text-ink-muted max-w-[58ch]">
+          <strong class="text-ink">{t(locale, 'hero.availLabel')}</strong> {t(locale, 'hero.availText')}
+        </div>
+      </div>
+
+      <MolecularHero
+        client:visible
+        illustrativeLabel={t(locale, 'hero.illustrativeLabel')}
+        pauseLabel={t(locale, 'hero.pause')}
+        resumeLabel={t(locale, 'hero.resume')}
+        rotatingLabel={t(locale, 'hero.rotating')}
+        pausedLabel={t(locale, 'hero.paused')}
+        reducedLabel={t(locale, 'hero.reducedMotion')}
+        portraitBadge={t(locale, 'hero.portraitBadge')}
+        portraitHint={t(locale, 'hero.portraitHint')}
+      />
+    </div>
+  </section>
+
+  <!-- 2. Four Research System Cards -->
+  <section class="border-b border-border-soft py-12">
+    <div class="shell-container">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+        <div>
+          <p class="eyebrow mb-1">{t(locale, 'section.researchEyebrow')}</p>
+          <h2 class="font-display text-3xl font-bold text-ink m-0">{t(locale, 'section.researchTitle')}</h2>
+        </div>
+        <a href={`${base}/research/`} class="text-sm font-semibold text-gold-text no-underline hover:underline">{t(locale, 'section.viewAllResearch')} →</a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {researchEntries.map((entry) => (
+          <article class="editorial-card p-5 flex flex-col justify-between gap-3">
+            <div>
+              <span class={`tag-chip mb-2 ${entry.data.status === 'published' ? 'badge-verified' : 'badge-pending'}`}>
+                {entry.data.status === 'published' ? 'Published Findings' : 'Objective Summary'}
+              </span>
+              <h3 class="font-display text-xl font-bold text-ink m-0 mb-2">{entry.data.title}</h3>
+              <p class="text-sm text-ink-muted m-0">{entry.data.subtitle}</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                {entry.data.methods.slice(0, 3).map((m) => <span class="tag-chip">{m}</span>)}
+              </div>
+              <a href={`${base}/research/${entry.data.systemId}/`} class="text-sm font-semibold text-gold-text no-underline hover:underline">
+                Explore system →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Selected Verified Publications -->
+  <section class="border-b border-border-soft py-12">
+    <div class="shell-container">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+        <div>
+          <p class="eyebrow mb-1">{t(locale, 'section.pubsEyebrow')}</p>
+          <h2 class="font-display text-3xl font-bold text-ink m-0">{t(locale, 'section.pubsTitle')}</h2>
+        </div>
+        <a href={`${base}/publications/`} class="text-sm font-semibold text-gold-text no-underline hover:underline">{t(locale, 'section.viewAllPubs')} →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {publicationsData.publications.map((pub) => (
+          <article class="editorial-card p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="tag-chip badge-verified">{pub.journal} · {pub.year}</span>
+                <span class="tag-chip">
+                  Crossref: {pub.citations.crossref.count ?? t(locale, 'pub.unavailable')} · OpenAlex: {pub.citations.openalex.total ?? t(locale, 'pub.unavailable')}
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-ink m-0 mb-2">{pub.title}</h3>
+              <p class="font-mono text-xs text-ink-muted m-0">{pub.authors.join(', ')}</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border-soft">
+              <span class="font-mono text-xs text-ink-muted">DOI: {pub.doi}</span>
+              <a href={`${base}/publications/${pub.slug}/`} class="text-sm font-semibold text-gold-text no-underline hover:underline">
+                Citation Explorer →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Scientific Software -->
+  <section class="border-b border-border-soft py-12">
+    <div class="shell-container">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+        <div>
+          <p class="eyebrow mb-1">{t(locale, 'section.softwareEyebrow')}</p>
+          <h2 class="font-display text-3xl font-bold text-ink m-0">{t(locale, 'section.softwareTitle')}</h2>
+        </div>
+        <a href={`${base}/software/`} class="text-sm font-semibold text-gold-text no-underline hover:underline">{t(locale, 'section.viewAllSoftware')} →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {softwareEntries.map((sw) => (
+          <article class="editorial-card p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="tag-chip">{sw.data.language}</span>
+                <span class={`tag-chip ${sw.data.license === 'Unspecified' ? 'badge-pending' : 'badge-verified'}`}>
+                  License: {sw.data.license}
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-ink m-0 mb-2">{sw.data.name}</h3>
+              <p class="text-sm text-ink-muted m-0">{sw.data.summary}</p>
+            </div>
+            <a href={`${base}/software/${sw.data.slugId}/`} class="text-sm font-semibold text-gold-text no-underline hover:underline">
+              Documentation &amp; Setup →
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Academic Timeline & Teaching/Blog Highlights -->
+  <section class="border-b border-border-soft py-12">
+    <div class="shell-container grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div>
+        <p class="eyebrow mb-1">{t(locale, 'section.timelineEyebrow')}</p>
+        <h2 class="font-display text-3xl font-bold text-ink m-0 mb-5">{t(locale, 'section.timelineTitle')}</h2>
+        <ol class="list-none m-0 pl-5 border-l-2 border-gold-line grid gap-4">
+          {PROFILE_DATA.education.map((ed) => (
+            <li class="relative">
+              <span class="font-mono text-xs text-gold-text">{ed.period}</span>
+              <h3 class="font-display text-lg font-bold text-ink m-0">{ed.role}</h3>
+              <p class="text-xs font-mono text-ink-muted m-0">{ed.institution}</p>
+            </li>
+          ))}
+        </ol>
+        <a href={`${base}/about/`} class="inline-block mt-4 text-sm font-semibold text-gold-text no-underline hover:underline">Full HTML Academic Profile →</a>
+      </div>
+
+      <div>
+        <p class="eyebrow mb-1">Pedagogy &amp; Technical Notes</p>
+        <h2 class="font-display text-3xl font-bold text-ink m-0 mb-5">{t(locale, 'section.teachingTitle')}</h2>
+        <div class="grid gap-3">
+          {blogEntries.map((post) => (
+            <article class="editorial-card p-4">
+              <span class="tag-chip mb-1.5">{post.data.category}</span>
+              <h3 class="font-display text-lg font-bold text-ink m-0 mb-1">
+                <a href={`${base}/blog/${post.data.slugId}/`} class="no-underline hover:text-gold-text">{post.data.title}</a>
+              </h3>
+              <p class="text-sm text-ink-muted m-0">{post.data.summary}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Minimal Editorial Gallery Preview -->
+  <section class="py-12">
+    <div class="shell-container">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+        <div>
+          <p class="eyebrow mb-1">{t(locale, 'section.galleryEyebrow')}</p>
+          <h2 class="font-display text-3xl font-bold text-ink m-0">{t(locale, 'section.galleryTitle')}</h2>
+        </div>
+        <a href={`${base}/gallery/`} class="text-sm font-semibold text-gold-text no-underline hover:underline">Open Gallery →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {PROFILE_DATA.galleryPlaceholders.map((item) => (
+          <figure class="editorial-card p-4 m-0">
+            <div class="aspect-[16/10] rounded border border-dashed border-gold-line bg-subtle flex flex-col items-center justify-center p-4 text-center mb-3">
+              <span class="tag-chip badge-pending mb-2">Photo Forthcoming</span>
+              <span class="font-mono text-xs text-ink-muted">{item.title}</span>
+            </div>
+            <figcaption class="text-xs text-ink-muted">{item.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

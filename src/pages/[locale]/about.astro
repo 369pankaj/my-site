@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROFILE_DATA } from '../../data/profile';
+import { getLocaleStaticPaths, t, type Locale } from '../../i18n/utils';
+
+export const getStaticPaths = getLocaleStaticPaths;
+
+const locale = Astro.params.locale as Locale;
+const base = `/${locale}`;
+---
+<BaseLayout locale={locale} title={`${t(locale, 'nav.about')} — ${t(locale, 'brand.name')}`} currentPath={`${base}/about/`}>
+  <section class="shell-container py-12">
+    <p class="eyebrow">HTML Academic Profile · No PDF CV</p>
+    <h1 class="font-display text-4xl font-bold mt-2 mb-3">{PROFILE_DATA.name}</h1>
+    <p class="text-ink-muted max-w-measure mb-6">
+      {PROFILE_DATA.institution} · Advisor: {PROFILE_DATA.advisor.name} ({PROFILE_DATA.advisor.group}) · ORCID: <a href={`https://orcid.org/${PROFILE_DATA.orcid}`} target="_blank" rel="noopener noreferrer">{PROFILE_DATA.orcid}</a>
+    </p>
+    {locale !== 'en' && (
+      <div class="p-3 rounded bg-subtle border border-border-soft text-xs font-mono text-ink-muted mb-6">
+        {t(locale, 'fallback.notice')}
+      </div>
+    )}
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6">
+      <div>
+        <h2 class="font-display text-2xl font-bold mb-4">Education &amp; Research Experience</h2>
+        <ol class="list-none m-0 pl-5 border-l-2 border-gold-line grid gap-5">
+          {PROFILE_DATA.education.map((ed) => (
+            <li>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs text-gold-text">{ed.period}</span>
+                <span class={`tag-chip ${ed.status === 'verified' ? 'badge-verified' : 'badge-pending'}`}>
+                  {ed.status === 'verified' ? 'Verified' : 'Academic Record'}
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold m-0 mt-1">{ed.role}</h3>
+              <p class="font-mono text-xs text-ink-muted m-0">{ed.institution}</p>
+              <p class="text-sm text-ink-muted mt-1 mb-0">{ed.details}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="grid gap-6 content-start">
+        <div class="editorial-card p-5">
+          <h2 class="font-display text-2xl font-bold mt-0 mb-3">Technical Capabilities</h2>
+          <div class="grid gap-3 text-sm">
+            <div>
+              <strong class="font-mono text-xs uppercase text-gold-text">Languages</strong>
+              <div class="flex flex-wrap gap-1.5 mt-1">{PROFILE_DATA.skills.languages.map((s) => <span class="tag-chip">{s}</span>)}</div>
+            </div>
+            <div>
+              <strong class="font-mono text-xs uppercase text-gold-text">Simulation &amp; Quantum Tools</strong>
+              <div class="flex flex-wrap gap-1.5 mt-1">{PROFILE_DATA.skills.simulation.map((s) => <span class="tag-chip">{s}</span>)}</div>
+            </div>
+            <div>
+              <strong class="font-mono text-xs uppercase text-gold-text">Analysis &amp; Visualization</strong>
+              <div class="flex flex-wrap gap-1.5 mt-1">{PROFILE_DATA.skills.analysisAndViz.map((s) => <span class="tag-chip">{s}</span>)}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="editorial-card p-5">
+          <h2 class="font-display text-2xl font-bold mt-0 mb-3">Fellowships &amp; Awards</h2>
+          <ul class="list-none p-0 m-0 grid gap-2 text-sm">
+            {PROFILE_DATA.awards.map((a) => (
+              <li class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-border-soft last:border-b-0">
+                <span><strong>{a.title}</strong> — {a.event}</span>
+                <span class={`tag-chip ${a.status === 'verified' ? 'badge-verified' : 'badge-pending'}`}>{a.year}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

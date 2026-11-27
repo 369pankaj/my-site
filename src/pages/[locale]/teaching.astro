@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROFILE_DATA } from '../../data/profile';
+import { getLocaleStaticPaths, t, type Locale } from '../../i18n/utils';
+
+export const getStaticPaths = getLocaleStaticPaths;
+const locale = Astro.params.locale as Locale;
+const base = `/${locale}`;
+---
+<BaseLayout locale={locale} title={`${t(locale, 'nav.teaching')} — ${t(locale, 'brand.name')}`} currentPath={`${base}/teaching/`}>
+  <section class="shell-container py-12">
+    <p class="eyebrow">Teaching Assistantships &amp; Academic Instruction</p>
+    <h1 class="font-display text-4xl font-bold mt-2 mb-6">{t(locale, 'nav.teaching')}</h1>
+    <div class="grid gap-4 max-w-4xl">
+      {PROFILE_DATA.teaching.map((item) => (
+        <article class="editorial-card p-5 flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="tag-chip mb-2">{item.level} · {item.institution}</span>
+            <h2 class="font-display text-xl font-bold m-0">{item.course}</h2>
+            <p class="text-sm text-ink-muted m-0 mt-1">{item.role}</p>
+          </div>
+          <span class="tag-chip badge-pending">Academic Record</span>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,81 @@
+{
+  "generatedAt": "2026-11-27",
+  "illustrativeOnly": true,
+  "molecules": [
+    {
+      "id": "water",
+      "file": "water.sdf",
+      "title": "Water (H2O)",
+      "source": "PubChem CID 962",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/962/record/SDF/?record_type=3d",
+      "license": "Public Domain (NCBI PubChem)",
+      "format": "sdf",
+      "notes": "3D conformer geometry for illustrative hero & viewer",
+      "bytes": 1220,
+      "sha256": "5695a44c459cfc837f1c7add5ee2a7659936c6356c26138e4939e6c9c21f3f35",
+      "atomCount": 3,
+      "bondCount": 2,
+      "verifiedAt": "2026-11-27"
+    },
+    {
+      "id": "urea",
+      "file": "urea.sdf",
+      "title": "Urea (CH4N2O)",
+      "source": "PubChem CID 1176",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/1176/record/SDF/?record_type=3d",
+      "license": "Public Domain (NCBI PubChem)",
+      "format": "sdf",
+      "notes": "3D conformer geometry for illustrative hero & urea viewer",
+      "bytes": 1833,
+      "sha256": "9b4bcc9cf30c8809b1fc3cccf08bff5bfffad77b8cad0a46f147243f6c330a7a",
+      "atomCount": 8,
+      "bondCount": 7,
+      "verifiedAt": "2026-11-27"
+    },
+    {
+      "id": "tmao",
+      "file": "tmao.sdf",
+      "title": "Trimethylamine N-oxide (TMAO)",
+      "source": "PubChem CID 1145",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/1145/record/SDF/?record_type=3d",
+      "license": "Public Domain (NCBI PubChem)",
+      "format": "sdf",
+      "notes": "3D conformer geometry for illustrative hero & TMAO viewer",
+      "bytes": 2325,
+      "sha256": "2b6f4da371edc08b004aa5e6bbaae3f9f7b114c31e90e88b6d99a6b16cc62cf4",
+      "atomCount": 14,
+      "bondCount": 13,
+      "verifiedAt": "2026-11-27"
+    },
+    {
+      "id": "dmso",
+      "file": "dmso.sdf",
+      "title": "Dimethyl sulfoxide (DMSO)",
+      "source": "PubChem CID 679",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/679/record/SDF/?record_type=3d",
+      "license": "Public Domain (NCBI PubChem)",
+      "format": "sdf",
+      "notes": "3D conformer geometry for illustrative hero & DMSO viewer",
+      "bytes": 1978,
+      "sha256": "8f8bfa38b746620df5fae824527a8c68bf2710a2893e78e1f2eab4cd448964bb",
+      "atomCount": 10,
+      "bondCount": 9,
+      "verifiedAt": "2026-11-27"
+    },
+    {
+      "id": "1ubq",
+      "file": "1ubq.pdb",
+      "title": "Human Ubiquitin (PDB ID: 1UBQ)",
+      "source": "RCSB PDB 1UBQ (Vijay-Kumar et al., J. Mol. Biol. 1987)",
+      "url": "https://files.rcsb.org/download/1UBQ.pdb",
+      "license": "CC0 1.0 Public Domain (RCSB PDB)",
+      "format": "pdb",
+      "notes": "Provisional illustrative protein coordinate set (swappable at Gate 3)",
+      "bytes": 78570,
+      "sha256": "d4a6812d8951cf6594e6a0763f089e35f5a80b62acb3c117b2c5565228a7b161",
+      "atomCount": 602,
+      "bondCount": 0,
+      "verifiedAt": "2026-11-27"
+    }
+  ]
+}

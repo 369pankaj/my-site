@@ -1,0 +1,51 @@
+{
+  "name": "pankaj-research-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22 <25"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/postbuild-search.mjs && node scripts/postbuild-csp.mjs && node scripts/stamp-sw.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run tests/unit",
+    "sync:academics": "tsx scripts/sync-academics.ts",
+    "check:budgets": "node scripts/check-budgets.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "4.3.14",
+    "@astrojs/react": "4.4.2",
+    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/tailwind": "6.0.2",
+    "@fontsource/cormorant-garamond": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/noto-sans-bengali": "5.3.0",
+    "@fontsource/noto-sans-devanagari": "5.3.0",
+    "3dmol": "3.0.0",
+    "astro": "5.18.2",
+    "cytoscape": "3.35.0",
+    "plotly.js-basic-dist-min": "4.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "3.4.19",
+    "three": "0.187.0",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/cytoscape": "3.31.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "tsx": "4.23.15",
+    "typescript": "5.8.3",
+    "vitest": "5.1.2"
+  },
+  "optionalDependencies": {
+    "pagefind": "1.6.0"
+  }
+}

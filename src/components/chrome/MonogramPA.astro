@@ -1,0 +1,55 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = 'w-9 h-9' } = Astro.props;
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+  class={className}
+  role="img"
+  aria-label="PA Molecular Monogram"
+>
+  <polygon
+    points="32,4 56,18 56,46 32,60 8,46 8,18"
+    fill="none"
+    stroke="var(--accent-gold-decorative, #B39A63)"
+    stroke-width="1.35"
+    stroke-opacity="0.6"
+  />
+  <path
+    d="M 24 41 Q 32 49 41 40"
+    fill="none"
+    stroke="var(--accent-gold-decorative, #B39A63)"
+    stroke-width="1.5"
+    stroke-dasharray="2.5 2.5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 16 44 L 16 20 L 25 20 C 29.8 20 32.5 22.8 32.5 27 C 32.5 31.2 29.8 34 25 34 L 16 34"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.5"
+    stroke-linecap="square"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M 32.5 44 L 40.5 20 L 48.5 44"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.5"
+    stroke-linecap="square"
+  />
+  <line
+    x1="35.2"
+    y1="36"
+    x2="45.8"
+    y2="36"
+    stroke="var(--accent-gold-decorative, #B39A63)"
+    stroke-width="2"
+  />
+  <circle cx="24" cy="41" r="2.1" fill="var(--accent-gold-decorative, #B39A63)" />
+  <circle cx="41" cy="40" r="1.6" fill="currentColor" />
+  <circle cx="32" cy="4" r="1.7" fill="var(--accent-gold-decorative, #B39A63)" />
+</svg>

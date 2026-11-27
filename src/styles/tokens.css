@@ -1,0 +1,136 @@
+:root {
+  color-scheme: light;
+
+  --bg-canvas: #F8F5EE;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFEAE0;
+  --bg-elevated: #FFFDF9;
+
+  --border-subtle: #DDD5C6;
+  --border-strong: #C5B9A3;
+
+  --text-primary: #14243D;
+  --text-secondary: #515C6A;
+  --color-slate-muted: #66717E;
+
+  --accent-gold-decorative: #B39A63;
+  --accent-gold-text: #745D28;
+  --accent-navy-hover: #1E355A;
+  --text-on-navy: #F8F5EE;
+
+  --badge-verified-bg: #E7EFEA;
+  --badge-verified-text: #1E4D35;
+  --badge-warning-bg: #F5EBD6;
+  --badge-warning-text: #6B4F14;
+
+  --mol-oxygen: #9E3B33;
+  --mol-nitrogen: #2C5282;
+  --mol-carbon: #3A4654;
+  --mol-sulfur: #947622;
+  --mol-hydrogen: #7C8794;
+  --mol-hbond: #B39A63;
+
+  --focus-ring: #14243D;
+  --focus-ring-offset: #F8F5EE;
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-bengali: 'Noto Sans Bengali', 'Inter', system-ui, sans-serif;
+  --font-devanagari: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
+
+  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.97rem + 0.18vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);
+  --text-xl: clamp(1.375rem, 1.22rem + 0.6vw, 1.6875rem);
+  --text-2xl: clamp(1.75rem, 1.48rem + 1.1vw, 2.375rem);
+  --text-hero: clamp(2.25rem, 1.75rem + 2.1vw, 3.5rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  --max-width: 1200px;
+  --measure: 68ch;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --shadow-card: 0 1px 2px rgba(20, 36, 61, 0.05), 0 8px 24px rgba(20, 36, 61, 0.04);
+  --transition-fast: 150ms cubic-bezier(0.2, 0.6, 0.3, 1);
+  --transition-base: 260ms cubic-bezier(0.2, 0.6, 0.3, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #0E1A2B;
+  --bg-surface: #14243D;
+  --bg-subtle: #1B2E4B;
+  --bg-elevated: #182B47;
+
+  --border-subtle: #2A3F5F;
+  --border-strong: #3C567D;
+
+  --text-primary: #F8F5EE;
+  --text-secondary: #B8C4D4;
+  --color-slate-muted: #9BAAC0;
+
+  --accent-gold-decorative: #B39A63;
+  --accent-gold-text: #D4BE8A;
+  --accent-navy-hover: #E8DEC8;
+  --text-on-navy: #0E1A2B;
+
+  --badge-verified-bg: #17382A;
+  --badge-verified-text: #A5DFC0;
+  --badge-warning-bg: #3B2E14;
+  --badge-warning-text: #EAD196;
+
+  --mol-oxygen: #E07066;
+  --mol-nitrogen: #78A9E6;
+  --mol-carbon: #A0AEC0;
+  --mol-sulfur: #E2C05A;
+  --mol-hydrogen: #CBD5E0;
+  --mol-hbond: #D4BE8A;
+
+  --focus-ring: #D4BE8A;
+  --focus-ring-offset: #0E1A2B;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+:lang(bn) body {
+  font-family: var(--font-bengali);
+  line-height: 1.75;
+}
+
+:lang(hi) body {
+  font-family: var(--font-devanagari);
+  line-height: 1.75;
+}
+
+:lang(bn) .font-display,
+:lang(hi) .font-display {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

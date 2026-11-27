@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLocaleStaticPaths, t, type Locale } from '../../i18n/utils';
+
+export const getStaticPaths = getLocaleStaticPaths;
+const locale = Astro.params.locale as Locale;
+const base = `/${locale}`;
+---
+<BaseLayout locale={locale} title={`${t(locale, 'notfound.title')} — ${t(locale, 'brand.name')}`} currentPath={`${base}/404/`} noindex={true}>
+  <section class="shell-container py-16">
+    <p class="eyebrow">HTTP 404</p>
+    <h1 class="font-display text-4xl font-bold mt-2 mb-3">{t(locale, 'notfound.title')}</h1>
+    <p class="text-ink-muted mb-6">{t(locale, 'notfound.body')}</p>
+    <a href={`${base}/`} class="inline-flex px-4 py-2 rounded bg-ink text-[var(--text-on-navy)] text-sm font-semibold no-underline">
+      {t(locale, 'nav.home')}
+    </a>
+  </section>
+</BaseLayout>

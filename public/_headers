@@ -1,0 +1,21 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-0qHrfpMAzH3HTRaZOVWWjzjnjk1oPPV/a5e/mqEXE9I=' 'sha256-Jg9XOeaU1m0f4H/TK1WeyD4gpwDgBxjIhrIXQ2BEGV0=' 'sha256-LiRP4G7ljYReZgpHw2IJ0+x1Ya3odMyWXGFIKB4kg/8=' 'sha256-NVQpuVoh+zN55aJFGj/04IPk4MvA/WAEcWPU8nr85eM=' 'sha256-Q2BPg90ZMplYY+FSdApNErhpWafg2hcRRbndmvxuL/Q=' 'sha256-QzWFZi+FLIx23tnm9SBU4aEgx4x8DsuASP07mfqol/c=' 'sha256-U7a72oKuFFz8D7GUHLA1NZ0ciymHmDOc9T9aVDg2rWU=' 'sha256-pGFPybHWKfR3QbsMYxLCja8MI/wZEKq75C/CGz4dD4E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/*.html
+  Cache-Control: max-age=0, must-revalidate
+
+/data/*
+  Cache-Control: max-age=0, must-revalidate

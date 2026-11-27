@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getLocaleStaticPaths, t, type Locale } from '../../../i18n/utils';
+
+export const getStaticPaths = getLocaleStaticPaths;
+const locale = Astro.params.locale as Locale;
+const base = `/${locale}`;
+const items = await getCollection('software');
+---
+<BaseLayout locale={locale} title={`${t(locale, 'nav.software')} — ${t(locale, 'brand.name')}`} currentPath={`${base}/software/`}>
+  <section class="shell-container py-12">
+    <p class="eyebrow">{t(locale, 'section.softwareEyebrow')}</p>
+    <h1 class="font-display text-4xl font-bold mt-2 mb-3">{t(locale, 'section.softwareTitle')}</h1>
+    <p class="text-ink-muted max-w-measure mb-8">
+      Public scientific repositories authored under github.com/369pankaj with verified license status and workflow guides.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {items.map((sw) => (
+        <article class="editorial-card p-6 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap gap-2 mb-2">
+              <span class="tag-chip">{sw.data.language}</span>
+              <span class={`tag-chip ${sw.data.license === 'Unspecified' ? 'badge-pending' : 'badge-verified'}`}>
+                License: {sw.data.license}
+              </span>
+            </div>
+            <h2 class="font-display text-2xl font-bold m-0 mb-2">{sw.data.name}</h2>
+            <p class="text-sm text-ink-muted m-0">{sw.data.summary}</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border-soft">
+            <a href={sw.data.repoUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-xs">GitHub Repo ↗</a>
+            <a href={`${base}/software/${sw.data.slugId}/`} class="text-sm font-semibold text-gold-text no-underline hover:underline">
+              Install &amp; Usage →
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

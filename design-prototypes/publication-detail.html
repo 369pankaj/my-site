@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-locale="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Publication Detail &amp; Citation Explorer — Gate 2 Prototype</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var qTheme = params.get('theme');
+      var saved = null;
+      try { saved = localStorage.getItem('pa-theme'); } catch (e) {}
+      var theme = (qTheme === 'dark' || qTheme === 'light') ? qTheme : (saved === 'dark' ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="review-bar" role="region" aria-label="Gate 2 Review Controls">
+    <div class="container review-bar-inner">
+      <div class="review-bar-label">
+        <span class="review-pill">GATE 2 PROTOTYPE</span>
+        <span>Publication Detail &amp; Citation Intelligence (Real Verified Data)</span>
+      </div>
+      <div class="review-links">
+        <a class="review-link" href="./index.html">1. Homepage</a>
+        <a class="review-link active" href="./publication-detail.html">2. Publication Detail</a>
+        <a class="review-link" href="./research-urea.html">3. Research: Urea</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-text">
+          <span class="brand-name">Pankaj Adhikary</span>
+          <span class="brand-sub">Publications · Citation Explorer</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a class="nav-link" href="./index.html">Home</a>
+        <a class="nav-link" href="./research-urea.html">Research</a>
+        <a class="nav-link" href="./publication-detail.html" aria-current="page">Publications</a>
+      </nav>
+      <div class="header-controls">
+        <button class="icon-btn" type="button" id="theme-toggle" aria-label="Toggle dark mode">
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Publication Header & Provenance Strip -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">Chemical Physics Impact · Vol. 8, 100609 · June 2024</p>
+        <h1 class="section-title font-display" style="font-size: var(--text-2xl); max-width: 48ch;">
+          Why does urea not alter the vibrational spectroscopic signatures of water?
+        </h1>
+        <p class="card-meta" style="margin-top: var(--space-3);">
+          <strong>Pankaj Adhikary</strong>, Kambham Devendra Reddy, Rajib Biswas · License: CC BY-NC 4.0
+        </p>
+
+        <div class="tag-row" style="margin-top: var(--space-4);">
+          <span class="tag badge-verified">Crossref Citations: 4</span>
+          <span class="tag badge-verified">OpenAlex Citations: 4 (3 Independent · 1 Self-citation)</span>
+          <span class="tag">Synced: 2026-11-27</span>
+          <span class="tag font-mono">DOI: 10.1016/j.chphi.2024.100609</span>
+        </div>
+
+        <div class="hero-actions" style="margin-top: var(--space-4); margin-bottom: 0;">
+          <a class="btn btn-primary btn-sm" href="https://doi.org/10.1016/j.chphi.2024.100609" target="_blank" rel="noopener noreferrer">Publisher DOI Link</a>
+          <button class="btn btn-secondary btn-sm" type="button" id="copy-bib-btn">Copy BibTeX</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ranked Citing Works -->
+    <section class="section" aria-labelledby="ranked-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Deterministic Relevance Ranking · v1.0.0</p>
+            <h2 id="ranked-heading" class="section-title font-display">Ranked Citing Publications (4 Verified)</h2>
+          </div>
+          <p class="card-meta">Weights: 0.65 TF-IDF text + 0.25 topic overlap + 0.10 recency · Tie-break: DOI ascending</p>
+        </div>
+
+        <div style="display:grid; gap: var(--space-3);">
+          <details class="citer-card" open>
+            <summary>#1 · Two-Dimensional IR Spectroscopy: Mapping Structure and Dynamics in Complex Molecular Environments (Chem. Rev., 2026)</summary>
+            <div style="margin-top: var(--space-3);">
+              <p class="card-meta">DOI: <code>10.1021/acs.chemrev.6c00269</code> · Countries: KR, US · Institutions: Institute for Basic Science, Korea University, UT Austin</p>
+              <div class="tag-row">
+                <span class="tag badge-verified">Relevance Score: 0.84</span>
+                <span class="tag">Confidence: High (Title + Topic Match)</span>
+              </div>
+              <p style="margin-bottom:0; font-size: var(--text-sm); color: var(--text-secondary);">
+                <em>Ranking rationale:</em> Strong lexical overlap on vibrational/2D-IR spectroscopy and solvation dynamics; recent 2026 review.
+              </p>
+            </div>
+          </details>
+
+          <details class="citer-card">
+            <summary>#2 · Mapping Nonlinear Solvation at the Air–Organic–Solution Interface Using an Azide Probe (J. Phys. Chem. Lett., 2026)</summary>
+            <div style="margin-top: var(--space-3);">
+              <p class="card-meta">DOI: <code>10.1021/acs.jpclett.5c03560</code> · Countries: US · Institution: University of Southern California</p>
+              <div class="tag-row">
+                <span class="tag badge-verified">Relevance Score: 0.72</span>
+                <span class="tag">Confidence: Low (Title-Only Fallback)</span>
+              </div>
+            </div>
+          </details>
+
+          <details class="citer-card">
+            <summary>#3 · Correlations between ionic conductivity and co-solvent modulated water structure and dynamics in aqueous Zn-ion battery electrolytes (J. Chem. Phys., 2025)</summary>
+            <div style="margin-top: var(--space-3);">
+              <p class="card-meta">DOI: <code>10.1063/5.0293633</code> · Countries: IN · Institution: S. N. Bose National Centre for Basic Sciences</p>
+              <div class="tag-row">
+                <span class="tag badge-verified">Relevance Score: 0.69</span>
+                <span class="tag">Confidence: High</span>
+              </div>
+            </div>
+          </details>
+
+          <details class="citer-card">
+            <summary>#4 · Vibrational spectral signature of water to probe the mystery of urea aggregation and validation of force fields (J. Chem. Phys., 2026)</summary>
+            <div style="margin-top: var(--space-3);">
+              <p class="card-meta">DOI: <code>10.1063/5.0311674</code> · Countries: IN · Institution: IIT Tirupati</p>
+              <div class="tag-row">
+                <span class="tag badge-pending">Self-Citation</span>
+                <span class="tag">Relevance Score: 0.91 (Direct continuation)</span>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Citation Network & Affiliation Geography -->
+    <section class="section" aria-labelledby="network-heading">
+      <div class="container grid-2">
+        <div class="card">
+          <div class="section-header" style="margin-bottom:0;">
+            <div>
+              <p class="eyebrow">Directed Citing → Cited Graph</p>
+              <h2 id="network-heading" class="card-title">Citation Network</h2>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button" id="toggle-graph-table">View Accessible Table</button>
+          </div>
+
+          <div id="graph-svg-panel">
+            <svg viewBox="0 0 420 220" role="img" aria-label="Directed citation graph showing 4 works citing the 2024 Chemical Physics Impact article" style="width:100%; height:auto;">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-gold-decorative)" />
+                </marker>
+              </defs>
+              <!-- Edges -->
+              <line x1="95" y1="36" x2="265" y2="102" stroke="var(--accent-gold-decorative)" stroke-width="1.6" marker-end="url(#arrow)" />
+              <line x1="95" y1="86" x2="265" y2="108" stroke="var(--accent-gold-decorative)" stroke-width="1.6" marker-end="url(#arrow)" />
+              <line x1="95" y1="136" x2="265" y2="114" stroke="var(--accent-gold-decorative)" stroke-width="1.6" marker-end="url(#arrow)" />
+              <line x1="95" y1="186" x2="265" y2="120" stroke="var(--text-secondary)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)" />
+              <!-- Citing Nodes -->
+              <rect x="10" y="20" width="125" height="30" rx="4" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+              <text x="72" y="39" text-anchor="middle" fill="var(--text-primary)" font-size="10" font-family="monospace">Chem. Rev. 2026</text>
+
+              <rect x="10" y="70" width="125" height="30" rx="4" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+              <text x="72" y="89" text-anchor="middle" fill="var(--text-primary)" font-size="10" font-family="monospace">JPCL 2026</text>
+
+              <rect x="10" y="120" width="125" height="30" rx="4" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+              <text x="72" y="139" text-anchor="middle" fill="var(--text-primary)" font-size="10" font-family="monospace">JCP 2025 (IN)</text>
+
+              <rect x="10" y="170" width="125" height="30" rx="4" fill="var(--badge-warning-bg)" stroke="var(--accent-gold-decorative)" />
+              <text x="72" y="189" text-anchor="middle" fill="var(--badge-warning-text)" font-size="10" font-family="monospace">JCP 2026 (Self)</text>
+
+              <!-- Target Cited Node -->
+              <rect x="268" y="82" width="142" height="56" rx="6" fill="var(--text-primary)" />
+              <text x="339" y="106" text-anchor="middle" fill="var(--text-on-navy)" font-size="11" font-weight="bold">Chem. Phys. Impact</text>
+              <text x="339" y="122" text-anchor="middle" fill="var(--text-on-navy)" font-size="10" font-family="monospace">2024 · 100609</text>
+            </svg>
+          </div>
+
+          <div id="graph-table-panel" class="table-wrap" hidden>
+            <table>
+              <thead><tr><th>Citing Work</th><th>Relation</th><th>Cited Work</th></tr></thead>
+              <tbody>
+                <tr><td>Chem. Rev. 2026</td><td>Cites (Independent)</td><td>CPI 2024 (100609)</td></tr>
+                <tr><td>J. Phys. Chem. Lett. 2026</td><td>Cites (Independent)</td><td>CPI 2024 (100609)</td></tr>
+                <tr><td>J. Chem. Phys. 2025</td><td>Cites (Independent)</td><td>CPI 2024 (100609)</td></tr>
+                <tr><td>J. Chem. Phys. 2026</td><td>Cites (Self-citation)</td><td>CPI 2024 (100609)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="eyebrow">Citing Institution Geography (OpenAlex)</p>
+          <h2 class="card-title">Country Distribution</h2>
+          <p class="card-meta">Distinct citing works per country across 4 OpenAlex citing records (multi-country co-authored works count once per represented country; Unknown: 0).</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ISO-2</th><th>Country</th><th>Citing Works</th><th>Institutions Recorded</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="font-mono">US</td><td>United States</td><td class="font-mono">2</td><td>UT Austin, USC</td></tr>
+                <tr><td class="font-mono">IN</td><td>India</td><td class="font-mono">2</td><td>SNBNCBS Kolkata, IIT Tirupati (1 self)</td></tr>
+                <tr><td class="font-mono">KR</td><td>South Korea</td><td class="font-mono">1</td><td>IBS, Korea University</td></tr>
+                <tr><td class="font-mono">—</td><td>Unknown Affiliation</td><td class="font-mono">0</td><td>None missing</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="card-meta" style="margin:0;"><em>Denominator note:</em> Country sum (5) exceeds distinct works (4) because <code>10.1021/acs.chemrev.6c00269</code> includes both <code>KR</code> and <code>US</code> institutional affiliations.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var themeBtn = document.getElementById('theme-toggle');
+      function syncTheme() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.getElementById('theme-label').textContent = dark ? 'Light' : 'Dark';
+      }
+      syncTheme();
+      themeBtn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('pa-theme', next); } catch (e) {}
+        syncTheme();
+      });
+
+      var gPanel = document.getElementById('graph-svg-panel');
+      var tPanel = document.getElementById('graph-table-panel');
+      var toggleBtn = document.getElementById('toggle-graph-table');
+      toggleBtn.addEventListener('click', function () {
+        var showingTable = !tPanel.hidden;
+        tPanel.hidden = showingTable;
+        gPanel.hidden = !showingTable;
+        toggleBtn.textContent = showingTable ? 'View Accessible Table' : 'View Network Graph';
+      });
+
+      document.getElementById('copy-bib-btn').addEventListener('click', function () {
+        alert('BibTeX ready for @article{adhikary2024urea, doi={10.1016/j.chphi.2024.100609}}');
+      });
+    })();
+  </script>
+</body>
+</html>

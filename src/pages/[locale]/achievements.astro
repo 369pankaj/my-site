@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROFILE_DATA } from '../../data/profile';
+import { getLocaleStaticPaths, t, type Locale } from '../../i18n/utils';
+
+export const getStaticPaths = getLocaleStaticPaths;
+const locale = Astro.params.locale as Locale;
+const base = `/${locale}`;
+---
+<BaseLayout locale={locale} title={`${t(locale, 'nav.achievements')} — ${t(locale, 'brand.name')}`} currentPath={`${base}/achievements/`}>
+  <section class="shell-container py-12">
+    <p class="eyebrow">Fellowships, Awards &amp; Symposia</p>
+    <h1 class="font-display text-4xl font-bold mt-2 mb-6">{t(locale, 'nav.achievements')}</h1>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="editorial-card p-6">
+        <h2 class="font-display text-2xl font-bold mt-0 mb-4">Fellowships &amp; Awards</h2>
+        <ul class="list-none p-0 m-0 grid gap-3">
+          {PROFILE_DATA.awards.map((a) => (
+            <li class="pb-3 border-b border-border-soft last:border-b-0 last:pb-0 flex flex-wrap justify-between gap-2">
+              <div>
+                <strong class="block">{a.title}</strong>
+                <span class="text-xs text-ink-muted">{a.event}</span>
+              </div>
+              <span class={`tag-chip self-start ${a.status === 'verified' ? 'badge-verified' : 'badge-pending'}`}>{a.year}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="editorial-card p-6">
+        <h2 class="font-display text-2xl font-bold mt-0 mb-4">Conferences &amp; Visits</h2>
+        <ul class="list-none p-0 m-0 grid gap-3">
+          {PROFILE_DATA.conferences.map((c) => (
+            <li class="pb-3 border-b border-border-soft last:border-b-0 last:pb-0 flex flex-wrap justify-between gap-2">
+              <div>
+                <strong class="block">{c.title}</strong>
+                <span class="text-xs text-ink-muted">{c.location}</span>
+              </div>
+              <span class="tag-chip badge-pending self-start">{c.year} · Academic Record</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

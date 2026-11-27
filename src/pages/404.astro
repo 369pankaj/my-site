@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t } from '../i18n/utils';
+---
+<BaseLayout locale="en" title={`${t('en', 'notfound.title')} — Pankaj Adhikary`} currentPath="/en/404/" noindex={true}>
+  <section class="shell-container py-16">
+    <p class="eyebrow">HTTP 404</p>
+    <h1 class="font-display text-4xl font-bold mt-2 mb-3">{t('en', 'notfound.title')}</h1>
+    <p class="text-ink-muted mb-6">{t('en', 'notfound.body')}</p>
+    <a href="/en/" class="inline-flex px-4 py-2 rounded bg-ink text-[var(--text-on-navy)] text-sm font-semibold no-underline">
+      Return to Home (/en/)
+    </a>
+  </section>
+</BaseLayout>
