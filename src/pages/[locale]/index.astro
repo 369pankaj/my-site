@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import MolecularHero from '../../components/islands/MolecularHero';
 import publicationsData from '../../data/publications.json';
 import { PROFILE_DATA } from '../../data/profile';
 import { getLocaleStaticPaths, t, type Locale } from '../../i18n/utils';
@@ -16,9 +15,9 @@ const softwareEntries = await getCollection('software');
 const blogEntries = await getCollection('blog');
 ---
 <BaseLayout locale={locale} title={t(locale, 'site.title')} currentPath={`${base}/`}>
-  <!-- 1. Portrait-Led Molecular Hero -->
+  <!-- 1. Editorial Portrait Hero -->
   <section class="border-b border-border-soft py-10 lg:py-16">
-    <div class="shell-container grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8 items-center">
+    <div class="shell-container grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-8 lg:gap-12 items-center">
       <div>
         <p class="eyebrow mb-2">{t(locale, 'hero.eyebrow')}</p>
         <h1 class="font-display text-4xl sm:text-5xl font-bold text-ink tracking-tight leading-tight m-0 mb-3">
@@ -44,19 +43,27 @@ const blogEntries = await getCollection('blog');
         </div>
       </div>
 
-      <MolecularHero
-        client:visible
-        illustrativeLabel={t(locale, 'hero.illustrativeLabel')}
-        pauseLabel={t(locale, 'hero.pause')}
-        resumeLabel={t(locale, 'hero.resume')}
-        rotatingLabel={t(locale, 'hero.rotating')}
-        pausedLabel={t(locale, 'hero.paused')}
-        reducedLabel={t(locale, 'hero.reducedMotion')}
-        portraitBadge={t(locale, 'hero.portraitBadge')}
-        portraitHint={t(locale, 'hero.portraitHint')}
-        portraitSrc={PROFILE_DATA.portrait.src}
-        portraitAlt={PROFILE_DATA.portrait.alt}
-      />
+      <figure class="editorial-card p-3 sm:p-4 max-w-[340px] w-full mx-auto lg:ml-auto lg:mr-0 m-0">
+        <div class="w-full aspect-[4/5] rounded-md border border-border-soft bg-subtle overflow-hidden">
+          <img
+            src={PROFILE_DATA.portrait.src}
+            alt={PROFILE_DATA.portrait.alt}
+            class="w-full h-full object-cover object-top"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="pt-3 px-1">
+          <div class="font-display text-lg font-bold text-ink leading-tight">{t(locale, 'brand.name')}</div>
+          <div class="font-mono text-[11px] text-ink-muted mt-0.5">{t(locale, 'brand.sub')}</div>
+          <div class="flex flex-wrap gap-1.5 mt-2.5 pt-2.5 border-t border-border-soft font-mono text-[11px]">
+            <a href={`https://orcid.org/${PROFILE_DATA.orcid}`} target="_blank" rel="noopener noreferrer" class="tag-chip no-underline hover:text-gold-text">ORCID</a>
+            <a href={PROFILE_DATA.googleScholarUrl} target="_blank" rel="noopener noreferrer" class="tag-chip no-underline hover:text-gold-text">Scholar</a>
+            <a href={PROFILE_DATA.githubUrl} target="_blank" rel="noopener noreferrer" class="tag-chip no-underline hover:text-gold-text">GitHub</a>
+            <a href={PROFILE_DATA.linkedinUrl} target="_blank" rel="noopener noreferrer" class="tag-chip no-underline hover:text-gold-text">LinkedIn</a>
+          </div>
+        </figcaption>
+      </figure>
     </div>
   </section>
 

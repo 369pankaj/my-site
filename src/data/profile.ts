@@ -97,6 +97,12 @@ export const PROFILE_DATA = {
   ] satisfies AwardEntry[],
 
   conferences: [
+    {
+      title: '7th International Conference on Molecular Simulation (ICMS 2026)',
+      location: 'JN TATA Auditorium, IISc Bangalore · October 4–8, 2026',
+      year: '2026',
+      status: 'verified',
+    },
     { title: 'Gordon Research Conference (GRC) on Chemistry & Physics of Liquids', location: 'USA', year: '2025', status: 'candidate' },
     { title: 'Indian Biophysical Society (IBS) 47th Meet', location: 'IIT Madras', year: '2025', status: 'candidate' },
     { title: 'Interdisciplinary Horizons of Physical Chemistry', location: 'Bose Institute, Kolkata', year: '2025', status: 'candidate' },
@@ -119,6 +125,18 @@ export const PROFILE_DATA = {
   },
 
   galleryEvents: [
+    {
+      id: 'icms-2026',
+      title: '7th International Conference on Molecular Simulation (ICMS 2026)',
+      location: 'JN TATA Auditorium (IISc Bangalore) · October 4–8, 2026',
+      year: '2026',
+      caption: '7th International Conference on Molecular Simulation (ICMS 2026), held at JN TATA Auditorium, IISc Bangalore, October 4–8, 2026.',
+      featured: true,
+      photos: Array.from({ length: 8 }, (_, i) => ({
+        src: `/images/gallery/icms-2026-${String(i + 1).padStart(2, '0')}.webp`,
+        alt: `7th International Conference on Molecular Simulation (ICMS 2026) at JN TATA Auditorium, IISc Bangalore (${i + 1}/8)`,
+      })),
+    },
     {
       id: 'smcb-2025',
       title: 'SMCB 2025, TIFR Hyderabad',
@@ -149,7 +167,7 @@ export const PROFILE_DATA = {
       location: 'Cambridge, MA, USA',
       year: '2025',
       caption: 'Academic visit at Harvard University (2025).',
-      featured: true,
+      featured: false,
       photos: Array.from({ length: 10 }, (_, i) => ({
         src: `/images/gallery/harvard-2025-${String(i + 1).padStart(2, '0')}.webp`,
         alt: `Academic visit at Harvard University, 2025 (${i + 1}/10)`,

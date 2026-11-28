@@ -37,7 +37,9 @@ const base = `/${locale}`;
                 <strong class="block">{c.title}</strong>
                 <span class="text-xs text-ink-muted">{c.location}</span>
               </div>
-              <span class="tag-chip badge-pending self-start">{c.year} · Academic Record</span>
+              <span class={`tag-chip self-start ${c.status === 'verified' ? 'badge-verified' : 'badge-pending'}`}>
+                {c.status === 'verified' ? c.year : `${c.year} · Academic Record`}
+              </span>
             </li>
           ))}
         </ul>
