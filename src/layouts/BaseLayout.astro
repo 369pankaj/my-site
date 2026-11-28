@@ -29,7 +29,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://pankaj-adhikary.pages.dev';
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://pankajadhikary.pages.dev';
 const canonicalUrl = `${siteUrl}${currentPath}`;
 const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 ---

@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 const isAndroid = process.platform === 'android';
 
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL || 'https://pankaj-adhikary.pages.dev',
+  site: process.env.PUBLIC_SITE_URL || 'https://pankajadhikary.pages.dev',
   integrations: [
     react(),
     tailwind({ applyBaseStyles: false }),
