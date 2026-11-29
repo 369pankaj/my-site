@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T07:03:56.965Z",
+  "generatedAt": "2026-11-29T11:07:20.847Z",
   "ownerOrcid": "0000-0001-8429-3266",
   "publications": [
     {
@@ -38,18 +38,18 @@
         "hydrogen bond"
       ],
       "source": "Crossref + OpenAlex",
-      "verifiedAt": "2026-11-27",
+      "verifiedAt": "2026-11-29",
       "citations": {
         "crossref": {
           "count": 0,
-          "syncedAt": "2026-11-27T07:03:56.965Z"
+          "syncedAt": "2026-11-29T11:07:20.847Z"
         },
         "openalex": {
           "workId": "W7151920135",
           "total": 0,
           "independent": 0,
           "self": 0,
-          "syncedAt": "2026-11-27T07:03:56.965Z"
+          "syncedAt": "2026-11-29T11:07:20.847Z"
         }
       }
     },
@@ -83,18 +83,18 @@
         "solvation"
       ],
       "source": "Crossref + OpenAlex",
-      "verifiedAt": "2026-11-27",
+      "verifiedAt": "2026-11-29",
       "citations": {
         "crossref": {
           "count": 4,
-          "syncedAt": "2026-11-27T07:03:56.965Z"
+          "syncedAt": "2026-11-29T11:07:20.847Z"
         },
         "openalex": {
           "workId": "W4394987403",
           "total": 4,
           "independent": 3,
           "self": 1,
-          "syncedAt": "2026-11-27T07:03:56.965Z"
+          "syncedAt": "2026-11-29T11:07:20.847Z"
         }
       }
     }
