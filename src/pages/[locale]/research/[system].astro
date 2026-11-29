@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import ScientificPlot from '../../../components/islands/ScientificPlot';
 import publicationsData from '../../../data/publications.json';
 import { LOCALES, t, type Locale } from '../../../i18n/utils';
 
@@ -82,15 +81,6 @@ const statusMeta =
             </figcaption>
           </figure>
         ))}
-
-        {entry.data.systemId === 'urea' && (
-          <ScientificPlot
-            client:visible
-            title="Published Vibrational Spectral Comparison"
-            xLabel="Frequency (cm⁻¹)"
-            yLabel="Normalized Intensity (a.u.)"
-          />
-        )}
 
         {entry.data.preprintRef && (
           <div class="editorial-card p-5">

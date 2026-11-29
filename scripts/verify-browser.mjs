@@ -154,6 +154,7 @@ async function main() {
       '/en/research/nanoconfinement/',
       '/en/research/rotaxane/',
       '/en/search/',
+      '/en/collaborations/',
       '/en/gallery/',
       '/en/contact/',
       '/en/offline/',
@@ -258,6 +259,7 @@ async function main() {
       { file: 'qa-research-urea.png', url: '/en/research/urea/', w: 1440, h: 900, mobile: false, dark: false },
       { file: 'qa-research-nanoconfinement.png', url: '/en/research/nanoconfinement/', w: 1440, h: 900, mobile: false, dark: false },
       { file: 'qa-research-rotaxane.png', url: '/en/research/rotaxane/', w: 1440, h: 900, mobile: false, dark: false },
+      { file: 'qa-collaborations.png', url: '/en/collaborations/', w: 1440, h: 900, mobile: false, dark: false },
       { file: 'qa-gallery.png', url: '/en/gallery/', w: 1440, h: 900, mobile: false, dark: false },
       { file: 'qa-en-dark.png', url: '/en/', w: 1440, h: 900, mobile: false, dark: true },
     ];
