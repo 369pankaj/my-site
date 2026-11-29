@@ -62,6 +62,45 @@
       "sourceCaption": "MD simulation box of a Carbon Nanotube (CNT) nanochannel connecting bulk water reservoirs across nanoporous membranes"
     },
     {
+      "id": "cosmos-group-2026-01",
+      "eventId": "cosmos-group-2026",
+      "slide": "1/3",
+      "page": "/gallery",
+      "sourceCaption": "Group (COSMOS), Nov, 2026",
+      "publicPath": "/images/gallery/cosmos-group-2026-01.webp",
+      "width": 1400,
+      "height": 1050,
+      "bytes": 345736,
+      "exifTags": 0,
+      "sha256": "c533f735e5f4c72492868a87164d76edab0bd8d5b37ab41873c905a9b669ac8e"
+    },
+    {
+      "id": "cosmos-group-2026-02",
+      "eventId": "cosmos-group-2026",
+      "slide": "2/3",
+      "page": "/gallery",
+      "sourceCaption": "Group (COSMOS), Nov, 2026",
+      "publicPath": "/images/gallery/cosmos-group-2026-02.webp",
+      "width": 1400,
+      "height": 788,
+      "bytes": 193800,
+      "exifTags": 0,
+      "sha256": "f13e285a2016344e7d18017fb19912ea02eb38d7b3063ab274de8b05cf69c5ac"
+    },
+    {
+      "id": "cosmos-group-2026-03",
+      "eventId": "cosmos-group-2026",
+      "slide": "3/3",
+      "page": "/gallery",
+      "sourceCaption": "Group (COSMOS), Nov, 2026",
+      "publicPath": "/images/gallery/cosmos-group-2026-03.webp",
+      "width": 1280,
+      "height": 956,
+      "bytes": 191660,
+      "exifTags": 0,
+      "sha256": "9a3d2440946e544594ade4ad5695ad08add9ad895397750f071d8d5539526901"
+    },
+    {
       "id": "icms-2026-01",
       "eventId": "icms-2026",
       "slide": "1/8",

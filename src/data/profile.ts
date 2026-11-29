@@ -126,6 +126,19 @@ export const PROFILE_DATA = {
 
   galleryEvents: [
     {
+      id: 'cosmos-group-2026',
+      title: 'Group (COSMOS), Nov, 2026',
+      location: 'COSMOS Research Group, IIT Tirupati · November 2026',
+      year: '2026',
+      caption: 'COSMOS Research Group (with Dr. Rajib Biswas), Department of Chemistry, IIT Tirupati, November 2026.',
+      featured: true,
+      photos: [
+        { src: '/images/gallery/cosmos-group-2026-01.webp', alt: 'COSMOS Research Group with Dr. Rajib Biswas, IIT Tirupati, November 2026 (1/3)' },
+        { src: '/images/gallery/cosmos-group-2026-02.webp', alt: 'COSMOS Research Group outside academic building, IIT Tirupati, November 2026 (2/3)' },
+        { src: '/images/gallery/cosmos-group-2026-03.webp', alt: 'Pankaj Adhikary with Dr. Rajib Biswas (COSMOS Research Group), November 2026 (3/3)' },
+      ],
+    },
+    {
       id: 'icms-2026',
       title: '7th International Conference on Molecular Simulation (ICMS 2026)',
       location: 'JN TATA Auditorium (IISc Bangalore) · October 4–8, 2026',
@@ -202,7 +215,7 @@ export const PROFILE_DATA = {
       location: 'Gordon Research Conference, USA',
       year: '2025',
       caption: 'Gordon Research Conference on Chemistry & Physics of Liquids (2025).',
-      featured: true,
+      featured: false,
       photos: Array.from({ length: 3 }, (_, i) => ({
         src: `/images/gallery/grc-2025-${String(i + 1).padStart(2, '0')}.webp`,
         alt: `Gordon Research Conference on Chemistry & Physics of Liquids, 2025 (${i + 1}/3)`,
