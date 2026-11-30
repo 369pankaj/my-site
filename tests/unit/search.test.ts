@@ -29,10 +29,10 @@ describe('Unicode NFC normalization & non-generative search adapter', () => {
         },
         {
           id: 'en:sw1',
-          title: 'Hydrogen-Bond-Configurational-Analysis',
-          url: '/en/software/hydrogen-bond-configurational-analysis/',
+          title: 'Terminal-Free-Rotaxane',
+          url: '/en/software/terminal-free-rotaxane/',
           category: 'software',
-          text: 'Python toolkit for H-bond PMF analysis.',
+          text: 'AMBER force-field parameterization scripts for Rotaxane[2].',
           locale: 'en',
         },
       ],
