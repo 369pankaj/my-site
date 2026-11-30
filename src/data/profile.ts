@@ -93,7 +93,7 @@ export const PROFILE_DATA = {
     { title: 'Best Poster Award', event: 'SMCB-2025, TIFR Hyderabad', year: '2025', status: 'candidate' },
     { title: 'Best Poster Award', event: 'SMCB-2024, IIT Tirupati', year: '2024', status: 'candidate' },
     { title: 'Best Poster Award', event: 'Tachyon Symposium, IIT Tirupati', year: '2024', status: 'candidate' },
-    { title: 'Best Poster Award', event: 'Theoretical Chemistry Symposium (TCS), IIT Madras', year: '2023', status: 'candidate' },
+    { title: 'ACS Best Poster Award', event: 'Theoretical Chemistry Symposium (TCS), IIT Madras', year: '2023', status: 'verified' },
   ] satisfies AwardEntry[],
 
   conferences: [
