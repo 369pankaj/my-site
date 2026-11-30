@@ -161,20 +161,21 @@ const bibtex = `@article{adhikary${pub.year},\n  author = {${pub.authors.join(' 
 
   <!-- Citation Network & Geography -->
   <section class="shell-container py-10">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 gap-6">
+      <CitationGeography
+        client:visible
+        title={t(locale, 'pub.geoTitle')}
+        countries={pubCountries}
+        totalDistinctWorks={citingWorks.length}
+        unknownAffiliationWorks={unknownAff}
+        denominatorNote={citationsData.geography.denominatorNote}
+      />
       <CitationNetwork
         client:visible
         edges={edges}
         title={t(locale, 'pub.networkTitle')}
         viewTableLabel={t(locale, 'pub.viewTable')}
         viewGraphLabel={t(locale, 'pub.viewGraph')}
-      />
-      <CitationGeography
-        title={t(locale, 'pub.geoTitle')}
-        countries={pubCountries}
-        totalDistinctWorks={citingWorks.length}
-        unknownAffiliationWorks={unknownAff}
-        denominatorNote={citationsData.geography.denominatorNote}
       />
     </div>
   </section>

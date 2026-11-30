@@ -30,6 +30,15 @@
   --mol-hydrogen: #7C8794;
   --mol-hbond: #B39A63;
 
+  --map-ocean: #E6EEF5;
+  --map-ocean-edge: #D5E2EE;
+  --map-graticule: rgba(20, 36, 61, 0.10);
+  --map-land: #EFECE3;
+  --map-land-stroke: #C6BEAD;
+  --map-highlight: #D6B25E;
+  --map-highlight-deep: #9C7624;
+  --map-pin: #14243D;
+
   --focus-ring: #14243D;
   --focus-ring-offset: #F8F5EE;
 
@@ -98,6 +107,15 @@
   --mol-sulfur: #E2C05A;
   --mol-hydrogen: #CBD5E0;
   --mol-hbond: #D4BE8A;
+
+  --map-ocean: #0A1626;
+  --map-ocean-edge: #07101C;
+  --map-graticule: rgba(248, 245, 238, 0.08);
+  --map-land: #1D2E46;
+  --map-land-stroke: #324867;
+  --map-highlight: #C9A85C;
+  --map-highlight-deep: #E5C77A;
+  --map-pin: #F8F5EE;
 
   --focus-ring: #D4BE8A;
   --focus-ring-offset: #0E1A2B;

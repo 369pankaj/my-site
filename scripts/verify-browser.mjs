@@ -261,6 +261,8 @@ async function main() {
       { file: 'qa-research-rotaxane.png', url: '/en/research/rotaxane/', w: 1440, h: 900, mobile: false, dark: false },
       { file: 'qa-collaborations.png', url: '/en/collaborations/', w: 1440, h: 900, mobile: false, dark: false },
       { file: 'qa-gallery.png', url: '/en/gallery/', w: 1440, h: 900, mobile: false, dark: false },
+      { file: 'qa-pub-geo-2024.png', url: '/en/publications/urea-water-vibrational-spectroscopy-2024/', w: 1440, h: 900, mobile: false, dark: false, scrollToId: 'citation-geography' },
+      { file: 'qa-pub-geo-2024-dark.png', url: '/en/publications/urea-water-vibrational-spectroscopy-2024/', w: 1440, h: 900, mobile: false, dark: true, scrollToId: 'citation-geography' },
       { file: 'qa-en-dark.png', url: '/en/', w: 1440, h: 900, mobile: false, dark: true },
     ];
     for (const s of shots) {
@@ -272,6 +274,12 @@ async function main() {
       });
       await cdp.send('Page.navigate', { url: `http://127.0.0.1:${PORT}${s.url}` });
       await new Promise((r) => setTimeout(r, 1200));
+      if (s.scrollToId) {
+        await cdp.send('Runtime.evaluate', {
+          expression: `document.getElementById(${JSON.stringify(s.scrollToId)})?.scrollIntoView({ behavior: 'instant', block: 'start' })`,
+        });
+        await new Promise((r) => setTimeout(r, 400));
+      }
       if (s.dark) {
         await cdp.send('Runtime.evaluate', {
           expression: `document.getElementById('theme-toggle-btn')?.click()`,
